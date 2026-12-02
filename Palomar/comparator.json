@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "RiemannHypothesis.li_criterion",
+    "RiemannHypothesis.beurling_nyman_criterion",
+    "RiemannHypothesis.weil_positivity_criterion"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

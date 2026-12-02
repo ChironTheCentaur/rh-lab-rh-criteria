@@ -9,10 +9,15 @@ tooling (import Architect, blueprint_comment blocks, @[blueprint ...] attributes
 redirected intra-project imports to Zeta23.FromPNTPlus.*.  Mathematical content unchanged.
 Modified 2026 by Anthropic PBC.
 -/
-import Batteries.Tactic.Lemma
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Tactic.Bound
-import Zeta23.FromPNTPlus.Mathlib.Algebra.Notation.Support
+module
+
+public import Batteries.Tactic.Lemma
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Tactic.Bound
+public import Zeta23.FromPNTPlus.Mathlib.Algebra.Notation.Support
+
+
+@[expose] public section
 
 set_option lang.lemmaCmd true
 

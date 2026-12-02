@@ -1,5 +1,9 @@
-import Zeta23.WeilEF.Main
-import LeanClassics.TrivialZeros
+module
+
+public import Zeta23.WeilEF.Main
+public import LeanClassics.TrivialZeros
+
+
 
 /-!
 # Weil's positivity criterion: definitions and RH ⇒ positivity
@@ -16,6 +20,8 @@ Weil (1952): RH holds iff the Weil distribution is nonnegative on every function
 This file proves `weilDistribution (f ⋆ f̃) = Σ_ρ m_ρ h_f(γ_ρ) conj(h_f(conj γ_ρ))` (Weil's form `W(f,f)`) and the
 direction RH ⇒ positivity. The converse is in `LeanClassics.WeilConverse`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -12,13 +12,18 @@ v4.29.0 port (commit 10e1218932db7e2432aa5881d750acb819e91f19) when the project
 moved to Lean v4.32.2 / Mathlib 905b95818eb32af7874a58b427f50c1711a5e96c.
 Modified 2026 by Anthropic PBC.
 -/
-import Batteries.Tactic.Lemma
-import Mathlib.Algebra.GroupWithZero.Units.Basic
-import Mathlib.Analysis.MellinTransform
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import Mathlib.Tactic.Bound
-import Mathlib.Tactic.GCongr
-import Zeta23.FromPNTPlus.Auxiliary
+module
+
+public import Batteries.Tactic.Lemma
+public import Mathlib.Algebra.GroupWithZero.Units.Basic
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import Mathlib.Tactic.Bound
+public import Mathlib.Tactic.GCongr
+public import Zeta23.FromPNTPlus.Auxiliary
+
+
+@[expose] public section
 
 open scoped ContDiff
 

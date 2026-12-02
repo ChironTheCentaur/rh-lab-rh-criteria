@@ -1,5 +1,9 @@
-import LeanClassics.LiCriterion
-import LeanClassics.RealZeros
+module
+
+public import LeanClassics.LiCriterion
+public import LeanClassics.RealZeros
+
+
 
 /-
 Sekatskii's generalized Li criterion (S. K. Sekatskii, "Generalized Bombieri–Lagarias' theorem and
@@ -24,6 +28,7 @@ Re z_ρ − 1/2 = (Re ρ − 1/2)/(2a − 1). A zero off the line, or its reflec
 Re z_ρ < 1/2 whatever the sign of 2a − 1. ρ + a − 1 ≠ 0 because ζ has no real zeros in (0, 1)
 (`RealZeros.riemannZeta_ne_zero_of_mem_Ioo`).
 -/
+@[expose] public section
 
 open Complex Filter Topology
 

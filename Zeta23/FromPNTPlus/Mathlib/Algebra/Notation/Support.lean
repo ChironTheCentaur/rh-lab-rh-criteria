@@ -9,7 +9,12 @@ tooling (import Architect, blueprint_comment blocks, @[blueprint ...] attributes
 redirected intra-project imports to Zeta23.FromPNTPlus.*.  Mathematical content unchanged.
 Modified 2026 by Anthropic PBC.
 -/
-import Mathlib.Algebra.Notation.Support
+module
+
+public import Mathlib.Algebra.Notation.Support
+
+
+@[expose] public section
 
 namespace Function
 

@@ -1,6 +1,10 @@
-import LeanClassics.FCWeilArch
-import LeanClassics.WeilConverse
-import LeanClassics.FCRHDefs
+module
+
+public import LeanClassics.FCWeilArch
+public import LeanClassics.WeilConverse
+public import LeanClassics.FCRHDefs
+
+
 
 /-!
 # Bridge from zeta23's Weil distribution to formal-conjectures' Weil factors
@@ -19,6 +23,8 @@ with complex values (`LeanClassics.FCWeilArch`). For a real-valued `G`:
 
 `weilArchimedean`, `weilNonArchimedean`, `IsTestFunction` are the verbatim copies in `LeanClassics.FCRHDefs`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,8 @@
-import LeanClassics.FCWeilBridge
+module
+
+public import LeanClassics.FCWeilBridge
+
+
 
 /-!
 # formal-conjectures' `weil_positivity_criterion`, proved
@@ -19,6 +23,8 @@ Route.
   test function `φ` is replaced by `τ_{−1}φ + τ_1φ − 2 cosh(1/2) φ`, whose transform is `(2 cos z − 2 cosh(1/2)) h_φ(z)`,
   zero at `±i/2` and nonzero at every `γ_ρ` (`|Im γ_ρ| < 1/2`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

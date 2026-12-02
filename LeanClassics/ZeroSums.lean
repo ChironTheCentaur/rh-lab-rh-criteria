@@ -6,7 +6,12 @@ of the zero count:
 Both are stated over the subtype of zeros of Mathlib's `riemannZeta` in the critical strip with
 positive imaginary part, with m_ρ = `(analyticOrderAt riemannZeta ρ).toNat`.
 -/
-import LeanClassics.Corollaries
+module
+
+public import LeanClassics.Corollaries
+
+
+@[expose] public section
 
 open Filter Asymptotics
 open Zeta23 Zeta23.RvM

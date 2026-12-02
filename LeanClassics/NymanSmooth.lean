@@ -20,7 +20,12 @@ Proof (the contour argument of `MertensRH`, with the line crossing the pole of t
   (`MertensRH.G_bound`) and |𝓜ν(κz)| ≤ C/(κ|z|) (integration by parts, PNT+'s
   `MellinOfPsi_aux`); on Re z = −ε/2 this integrates to C N^{−ε/2}(1 + |t|)^{1/8}.
 -/
-import LeanClassics.MertensRH
+module
+
+public import LeanClassics.MertensRH
+
+
+@[expose] public section
 
 open Complex Real Set Filter Topology MeasureTheory
 open scoped ArithmeticFunction.Moebius

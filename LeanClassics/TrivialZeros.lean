@@ -10,7 +10,12 @@ Proof: Re s ≥ 1 is Mathlib's `riemannZeta_ne_zero_of_one_le_re`. For Re s ≤ 
 s = 1 − w with Re w ≥ 1; the functional equation ζ(1 − w) = 2(2π)^{−w} Γ(w) cos(πw/2) ζ(w) has every
 factor nonzero except possibly cos(πw/2), which vanishes only at odd integers w.
 -/
-import LeanClassics.RealZeros
+module
+
+public import LeanClassics.RealZeros
+
+
+@[expose] public section
 
 open Complex
 

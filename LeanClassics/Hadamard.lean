@@ -13,7 +13,12 @@ Re ξ′/ξ(s) = ∑ m_ρ Re 1/(s−ρ), and ∑ m_ρ Re(1/ρ) = 1 + γ/2 − ½
 f = ξ′/ξ − G + (1 + γ/2 − ½ log 4π) has real part 0 on U. By the open mapping theorem f is constant,
 and f(0) = 0 since ξ′/ξ(0) = −ξ′/ξ(1) = −Λ₀(1) and G(0) = 0.
 -/
-import LeanClassics.ZeroSumConstant
+module
+
+public import LeanClassics.ZeroSumConstant
+
+
+@[expose] public section
 
 open Complex Filter Topology
 

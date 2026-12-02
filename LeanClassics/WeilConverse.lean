@@ -1,5 +1,9 @@
-import LeanClassics.WeilPositivity
-import LeanClassics.WeilLaplace
+module
+
+public import LeanClassics.WeilPositivity
+public import LeanClassics.WeilLaplace
+
+
 
 /-!
 # Weil's positivity criterion: positivity ⇒ RH, and the iff
@@ -11,6 +15,8 @@ translation invariant) bounds `Φ(t) := W(τ_t φ, φ) = Σ_ρ m_ρ h_φ(γ_ρ) 
 `exp_sum_coeff_eq_zero` (Laplace transform) then kills the coefficient of every `ρ` with `Re ρ > 1/2`, and `φ` is
 scaled so that the coefficient of a given zero is nonzero.
 -/
+
+@[expose] public section
 
 noncomputable section
 

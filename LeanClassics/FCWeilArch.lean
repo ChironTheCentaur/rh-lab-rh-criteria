@@ -1,7 +1,11 @@
-import LeanClassics.WeilPositivity
-import Zeta23.GammaFacts.Complete
-import Zeta23.GammaFacts.Mu
-import Zeta23.ExplicitFormula.Bridge
+module
+
+public import LeanClassics.WeilPositivity
+public import Zeta23.GammaFacts.Complete
+public import Zeta23.GammaFacts.Mu
+public import Zeta23.ExplicitFormula.Bridge
+
+
 
 /-!
 # The archimedean term of the explicit formula in formal-conjectures' form
@@ -21,6 +25,8 @@ where `archC` is `weilArchimedean` with complex values. Route:
 * on `x > 0`, `Σ_n e^{−2(n+1)x} = e^{−2x}/(1 − e^{−2x})`, and the leftover `2k(0) ∫_{x>0} e^{−x}/(1 + e^{−x}) dx` is
   `log 4 · k(0)`, which turns `γ + log π` into `log 4π + γ`.
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set Filter Topology
 open scoped ComplexConjugate FourierTransform Real

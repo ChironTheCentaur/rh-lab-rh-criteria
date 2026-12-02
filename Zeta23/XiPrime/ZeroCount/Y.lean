@@ -15,11 +15,16 @@ Y (Zeta23.XiPrime.Yfn, Seam.lean §3) is analytic on Re s > 0 with the zeros/mul
 These are exactly the two inputs (growth on a disc inside Re s > 0, lower bound at its centre 2+it) that
 Jensen/Landau need; cf. Zeta23/RvM/LocalCount.lean and Zeta23/WeilEF/Landau.lean for ζ.
 -/
-import Zeta23.XiPrime.Seam
-import Zeta23.RvM.ZetaGrowth
-import Zeta23.GammaFacts.StirlingVert
-import Zeta23.FromPNTPlus.ZetaBounds
-import Mathlib.Analysis.Complex.Liouville
+module
+
+public import Zeta23.XiPrime.Seam
+public import Zeta23.RvM.ZetaGrowth
+public import Zeta23.GammaFacts.StirlingVert
+public import Zeta23.FromPNTPlus.ZetaBounds
+public import Mathlib.Analysis.Complex.Liouville
+
+
+@[expose] public section
 
 open Complex Set Filter Topology Metric
 open scoped ComplexConjugate

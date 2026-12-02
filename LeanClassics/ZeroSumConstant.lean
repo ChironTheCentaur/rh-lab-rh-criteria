@@ -10,7 +10,12 @@ absolutely (each term is nonnegative), so it is a `HasSum`, not a symmetric-limi
 Proof: zeta23's Re ξ'/ξ(s) = ∑ m_ρ (σ − β)/|s − ρ|² at s = 1, the reflection ρ ↦ 1 − ρ̄ of the zero
 set, and ξ'(1)/ξ(1) = Λ₀(1) = 1 + (γ − log 4π)/2 from Mathlib's `completedRiemannZeta₀_one`.
 -/
-import LeanClassics.Lagarias
+module
+
+public import LeanClassics.Lagarias
+
+
+@[expose] public section
 
 open Complex
 

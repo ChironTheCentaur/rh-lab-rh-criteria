@@ -16,9 +16,14 @@ Proof.
 4. Smooth1(n/X) differs from 1_{n ≤ X} only for n within O(εX) of X; with ε = X^{−1/2},
    |M(X)| ≪ X^{1/2 + 2δ + η} + X^{1/2}.
 -/
-import LeanClassics.RHZetaBounds
-import LeanClassics.MertensCriterion
-import Zeta23.FromPNTPlus.MediumPNT
+module
+
+public import LeanClassics.RHZetaBounds
+public import LeanClassics.MertensCriterion
+public import Zeta23.FromPNTPlus.MediumPNT
+
+
+@[expose] public section
 
 open Complex Real Set Filter Topology
 open LeanClassics.RHLindelof

@@ -10,10 +10,15 @@ Re ξ′/ξ > 0 under RH (Lagarias, `Lagarias.rh_imp_pos`), |1/s| ≤ 2, |1/(s �
 compact rest. So Re ζ′/ζ(σ + it) ≥ −K log(|t| + 3), and σ ↦ |ζ(σ + it)|² e^{2Kσ log(|t|+3)} is
 nondecreasing on [1/2, 1/2 + ε].
 -/
-import LeanClassics.Lagarias
-import LeanClassics.ZetaPartialFractions
-import LeanClassics.RHLindelof
-import Zeta23.XiPrime.ZeroCount.Y
+module
+
+public import LeanClassics.Lagarias
+public import LeanClassics.ZetaPartialFractions
+public import LeanClassics.RHLindelof
+public import Zeta23.XiPrime.ZeroCount.Y
+
+
+@[expose] public section
 
 open Complex Set Filter Topology
 

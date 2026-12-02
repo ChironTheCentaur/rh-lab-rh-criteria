@@ -13,8 +13,13 @@ is small. Zeros with Re < 1/2 are reflected by the functional equation; Re ≥ 1
 `riemannZeta_ne_zero_of_one_le_re`. The converse (RH ⇒ the approximation) and the full equivalence
 `Converse.riemannHypothesis_iff_nyman` are in `NymanConverse.lean`.
 -/
-import Zeta23.FromPNTPlus.ZetaBounds
-import Mathlib.Analysis.MellinTransform
+module
+
+public import Zeta23.FromPNTPlus.ZetaBounds
+public import Mathlib.Analysis.MellinTransform
+
+
+@[expose] public section
 
 open Complex MeasureTheory Set Filter
 

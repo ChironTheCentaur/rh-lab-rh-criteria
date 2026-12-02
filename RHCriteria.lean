@@ -1,3 +1,6 @@
-import LeanClassics.FCLi
-import LeanClassics.FCNyman
-import LeanClassics.FCWeil
+module
+
+public import LeanClassics.FCLi
+public import LeanClassics.FCNyman
+public import LeanClassics.FCWeil
+

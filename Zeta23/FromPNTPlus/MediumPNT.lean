@@ -13,14 +13,21 @@ moved to Lean v4.32.2 / Mathlib 905b95818eb32af7874a58b427f50c1711a5e96c.
 Adjusted for Lean v4.33.0-rc2 / Mathlib 51e6992efd06: one redundant `rfl` after `simp` removed.
 Modified 2026 by Anthropic PBC.
 -/
-import Zeta23.FromPNTPlus.MellinCalculus
-import Zeta23.FromPNTPlus.ZetaBounds
-import Zeta23.FromPNTPlus.ZetaConj
-import Zeta23.FromPNTPlus.SmoothExistence
-import Mathlib.Algebra.Group.Support
-import Mathlib.Analysis.MellinInversion
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.NumberTheory.Chebyshev
+module
+
+public import Mathlib.Order.Interval.Set.UnorderedInterval
+public import Mathlib.Algebra.Order.Interval.Set.Group
+public import Zeta23.FromPNTPlus.MellinCalculus
+public import Zeta23.FromPNTPlus.ZetaBounds
+public import Zeta23.FromPNTPlus.ZetaConj
+public import Zeta23.FromPNTPlus.SmoothExistence
+public import Mathlib.Algebra.Group.Support
+public import Mathlib.Analysis.MellinInversion
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.NumberTheory.Chebyshev
+
+
+@[expose] public section
 
 set_option lang.lemmaCmd true
 
@@ -1825,9 +1832,8 @@ lemma I2Bound {SmoothingF : ℝ → ℝ}
           SmoothedChebyshevIntegrand SmoothingF ε X (↑σ - ↑T * I)‖ ≤
           C' * X / (ε * T) * |1 + (Real.log X)⁻¹ - σ₁| := by
         refine intervalIntegral.norm_integral_le_of_norm_le_const ?_
-        convert this using 3
-        apply uIoc_of_le
-        exact interval_length_nonneg
+        intro σ hσ
+        exact this σ (by rwa [uIoc_of_le interval_length_nonneg] at hσ)
       _ ≤ C' * X / (ε * T) * 2 := by
         apply mul_le_mul_of_nonneg_left
         · rw[abs_of_nonneg (sub_nonneg.mpr interval_length_nonneg)]

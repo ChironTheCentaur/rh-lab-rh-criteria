@@ -1,5 +1,10 @@
-import LeanClassics.FCRHDefs
-import LeanClassics.NymanConverse
+module
+
+public import LeanClassics.FCRHDefs
+public import LeanClassics.NymanConverse
+
+
+-- FC-VERBATIM-BEGIN opens_nyman
 
 /-!
 # formal-conjectures' `beurling_nyman_criterion`, proved
@@ -17,7 +22,8 @@ Route, from `Nyman.Converse.riemannHypothesis_iff_nyman` (approximation of the c
   every `1_{(0,θ₀]}`, so `∫_{(0,θ₀]} g = 0` for all `θ₀ ∈ (0, 1]`, so `g = 0`. Hence `Mᗮ = ⊥` and `M` is dense.
 -/
 
--- FC-VERBATIM-BEGIN opens_nyman
+@[expose] public section
+
 open Real MeasureTheory
 open scoped ArithmeticFunction.sigma CompactlySupported Convolution ContDiff
 -- FC-VERBATIM-END

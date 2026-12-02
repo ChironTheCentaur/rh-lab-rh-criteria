@@ -7,7 +7,12 @@ holomorphic logarithm of ζ(2 + it + z)) gives |log ζ(σ + it)| ≤ ε log t fo
 |ζ| by 2t^ε and |ζ|⁻¹ by 3t^ε. Negative t follow by conjugation, and the bounded range
 3 ≤ |t| ≤ T by compactness, since ζ is continuous and, under RH, nonzero there.
 -/
-import LeanClassics.RHLindelof
+module
+
+public import LeanClassics.RHLindelof
+
+
+@[expose] public section
 
 open Complex Real Set Filter
 

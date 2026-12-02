@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+
 
 /-!
 # formal-conjectures' RH criteria (Li, Beurling-Nyman, Weil): definitions, copied verbatim
@@ -12,6 +16,8 @@ against the pinned file.
 
 `RiemannHypothesis` below is Mathlib's, the same constant FC uses.
 -/
+
+@[expose] public section
 
 namespace LeanClassics.FCRH
 

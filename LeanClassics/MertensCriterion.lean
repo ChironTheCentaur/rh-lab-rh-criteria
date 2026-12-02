@@ -11,7 +11,12 @@ with ζ₁(s) = (s − 1)ζ(s) entire (`riemannZeta₁`), is holomorphic on the 
 Re s > 1, hence everywhere on Re s > 1/2 by the identity theorem. A zero s ≠ 1 of ζ there would give
 Φ(s) = −(s − 1) ≠ 0. Zeros with Re s < 1/2 reflect to Re s > 1/2 through Λ(s) = Λ(1 − s).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+
+@[expose] public section
 
 open Filter Asymptotics Complex ArithmeticFunction
 open scoped ArithmeticFunction.Moebius LSeries.notation

@@ -10,7 +10,12 @@ zeros of ζ in the open critical strip with multiplicities.
 Proof: ζ(s) = 2ξ(s)/(s(s − 1)) · Γℝ(s)⁻¹ for s ≠ 0, 1, with 1/Γℝ entire; take logarithmic
 derivatives and insert Hadamard's partial fractions for ξ′/ξ (`hasSum_logDeriv_ξ`).
 -/
-import LeanClassics.Hadamard
+module
+
+public import LeanClassics.Hadamard
+
+
+@[expose] public section
 
 open Complex Filter Topology
 

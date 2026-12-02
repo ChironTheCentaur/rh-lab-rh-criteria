@@ -16,11 +16,16 @@ Proof (Nyman's argument with Bagchi's choice of coefficients and a smooth cut-of
   Lindelöf under RH (`RHLindelof.lindelof_of_riemannHypothesis`).
 * Third term: D(1+ε) → 1/ζ(1+ε) as N → ∞ and |1/ζ(1+ε)| ≤ ε (`one_div_sub_one_le_norm_zeta`).
 -/
-import LeanClassics.Nyman
-import LeanClassics.NymanPlancherel
-import LeanClassics.NymanRatio
-import LeanClassics.NymanSmooth
-import LeanClassics.ZetaRealBounds
+module
+
+public import LeanClassics.Nyman
+public import LeanClassics.NymanPlancherel
+public import LeanClassics.NymanRatio
+public import LeanClassics.NymanSmooth
+public import LeanClassics.ZetaRealBounds
+
+
+@[expose] public section
 
 open Complex Real Set Filter Topology MeasureTheory
 open scoped ArithmeticFunction.Moebius

@@ -12,8 +12,13 @@ partial fractions (`hasSum_logDeriv_ξ`) is ξ′/ξ(s) + (1 + γ/2 − ½ log 4
 Q(s) = 2ξ(s)e^{(1 + γ/2 − ½ log 4π)s}. So P/Q is constant on the connected set {ξ ≠ 0}, equal to 1 at
 s = 0, and P = Q on that dense set, hence everywhere.
 -/
-import LeanClassics.Hadamard
-import LeanClassics.NormSqCriterion
+module
+
+public import LeanClassics.Hadamard
+public import LeanClassics.NormSqCriterion
+
+
+@[expose] public section
 
 open Complex Filter Topology
 

@@ -1,5 +1,9 @@
-import LeanClassics.FCRHDefs
-import LeanClassics.LiGeneral
+module
+
+public import LeanClassics.FCRHDefs
+public import LeanClassics.LiGeneral
+
+
 
 /-!
 # formal-conjectures' `li_criterion`, proved for its exact statement
@@ -32,6 +36,8 @@ Not proved here: `li_criterion_rhs` (`∀ n > 0, 0 < lambda n` with no hypothesi
 available by applying `li_criterion` to grh-lean's `riemannHypothesis` (label RESTS_ON_GRH, package
 `problems/rests_on_grh`).
 -/
+
+@[expose] public section
 
 namespace LeanClassics.FCRH
 

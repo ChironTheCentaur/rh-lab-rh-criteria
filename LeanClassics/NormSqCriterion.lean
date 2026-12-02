@@ -12,8 +12,13 @@ Proof: m/|ρ|² = m β/|ρ|² + m(1−β)/|ρ|². The first sums to Davenport's 
 the difference of the two parts sums to half of ∑ m(1−2β)(1/|ρ|² − 1/|1−ρ|²) = ∑ m(1−2β)²/(|ρ|²|1−ρ|²),
 using |1−ρ|² − |ρ|² = 1 − 2β.
 -/
-import LeanClassics.ZeroSumConstant
-import LeanClassics.PsiCriterion
+module
+
+public import LeanClassics.ZeroSumConstant
+public import LeanClassics.PsiCriterion
+
+
+@[expose] public section
 
 open Complex
 

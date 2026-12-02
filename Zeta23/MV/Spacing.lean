@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
 
-import Mathlib
+module
+
+public import Mathlib
+
+
 
 /-!
 # MV step 0 — spacing lemmas for admissible weights
@@ -22,6 +26,8 @@ by comparison with `∫ |u − freq s|^{−σ} du`:
 These replace [Preissmann 1984, Lemmes 1 & 6] (cited without proof in arXiv:2203.14950)
 with elementary arguments at worse constants — sufficient for the ∃C form.
 -/
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Real Set Finset

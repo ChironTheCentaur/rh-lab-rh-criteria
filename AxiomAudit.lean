@@ -1,4 +1,9 @@
-import RHCriteria
+module
+
+public import RHCriteria
+
+
+@[expose] public section
 
 #print axioms LeanClassics.FCRH.RiemannHypothesis.beurling_nyman_criterion
 #print axioms LeanClassics.FCRH.RiemannHypothesis.weil_positivity_criterion

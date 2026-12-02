@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+
 
 /-!
 # A uniqueness theorem for bounded exponential sums (Laplace transform)
@@ -14,6 +18,8 @@ countable pole set is preconnected, so `L = G` there; near a pole `p_{i₀}` wit
 
 This is the analytic engine of the converse of Weil's criterion (`LeanClassics.WeilConverse`).
 -/
+
+@[expose] public section
 
 noncomputable section
 
