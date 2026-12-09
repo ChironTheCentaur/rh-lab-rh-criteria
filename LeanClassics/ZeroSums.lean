@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/ZeroSums.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+/-
 Classical sums over the nontrivial zeros ρ = β + iγ (γ > 0, counted with multiplicity), consequences
 of the zero count:
 * `summable_mult_div_im_sq`: ∑ m_ρ / γ² converges (from the local count N(t, t+1] = O(log t));
@@ -6,12 +12,7 @@ of the zero count:
 Both are stated over the subtype of zeros of Mathlib's `riemannZeta` in the critical strip with
 positive imaginary part, with m_ρ = `(analyticOrderAt riemannZeta ρ).toNat`.
 -/
-module
-
-public import LeanClassics.Corollaries
-
-
-@[expose] public section
+import LeanClassics.Corollaries
 
 open Filter Asymptotics
 open Zeta23 Zeta23.RvM

@@ -1,8 +1,10 @@
-module
-
-public import Mathlib
-
-
+/-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/ZetaRealBounds.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+import Mathlib
 
 /-!
 # For real `σ > 1`, `1/(σ − 1) ≤ ζ(σ) ≤ σ/(σ − 1)`
@@ -15,8 +17,6 @@ Proof. Mathlib's `ZetaAsymptotics.termTSum_of_lt` gives
 `T(σ) = ∑_{n ≥ 1} ∫_n^{n+1} (x − n) x^{−σ−1} dx`. Each integrand is between `0` and `x^{−σ−1}`,
 so `0 ≤ T(σ) ≤ ∫_1^∞ x^{−σ−1} dx = 1/σ`.
 -/
-
-@[expose] public section
 
 open Complex Real Set Filter Topology ZetaAsymptotics
 
@@ -42,7 +42,7 @@ lemma term_le {n : ℕ} (hn : 0 < n) {s : ℝ} (hs : 0 < s) :
   field_simp
   ring
 
-/-- `0 ≤ T(σ) ≤ 1/σ`. -/
+/-- `T(σ) ≤ 1/σ` for `σ > 0`. -/
 lemma termTSum_le {s : ℝ} (hs : 0 < s) : termTSum s ≤ 1 / s := by
   refine Real.tsum_le_of_sum_range_le (fun n => term_nonneg _ _) fun N => ?_
   have h : ∀ k ∈ Finset.range N, term (k + 1) s ≤
@@ -57,7 +57,7 @@ lemma termTSum_le {s : ℝ} (hs : 0 < s) : termTSum s ≤ 1 / s := by
   simp only [Nat.cast_zero, zero_add, one_rpow]
   linarith [rpow_nonneg (by positivity : (0 : ℝ) ≤ (N : ℝ) + 1) (-s)]
 
-/-- `ζ(σ)` is the real series `∑ 1/(n + 1)^σ`. -/
+/-- For real `σ > 1`, `ζ(σ)` is the real series `∑ 1/(n + 1)^σ`. -/
 lemma zeta_eq_real {σ : ℝ} (hσ : 1 < σ) :
     riemannZeta (σ : ℂ) = ((∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ σ : ℝ) : ℂ) := by
   rw [zeta_eq_tsum_one_div_nat_add_one_cpow (by simpa using hσ), Complex.ofReal_tsum]

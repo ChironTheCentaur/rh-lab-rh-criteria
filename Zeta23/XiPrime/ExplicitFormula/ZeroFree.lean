@@ -1,4 +1,11 @@
 /-
+Part of zeta-23-lean (https://github.com/anthropics/zeta-23-lean) at commit
+e1a4e6508154ea59f030480661590a9fe3018011, file Zeta23/XiPrime/ExplicitFormula/ZeroFree.lean. Copyright (c) 2026 Anthropic, PBC.
+Released under the Apache License, Version 2.0 (LICENSE.zeta23, NOTICE.zeta23); not relicensed.
+Ported to Lean v4.35.0 / Mathlib 56a005855ea1 in ChironTheCentaur/rh-lab (problems/zeta23_v435/zeta23/Zeta23/XiPrime/ExplicitFormula/ZeroFree.lean at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0);
+changes for the port, if any, are inside proofs or import lines. Any original header follows.
+-/
+/-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
@@ -34,18 +41,13 @@ ROUTE (Hadamard-free; no product formula for ξ is used).  Fix s with ξ(s) ≠ 
 (5) For σ ≥ 1 every term is > 0 (β < 1) and a zero exists (Riemann–von Mangoldt), so Re ξ′/ξ(s) > 0 and
     ξ′(s) = ξ(s)·ξ′/ξ(s) ≠ 0; σ ≤ 0 follows from ξ′(1−s) = −ξ′(s) (Seam.xiDeriv_one_sub).
 -/
-module
-
-public import Zeta23.XiPrime.ExplicitFormula
-public import Zeta23.WeilEF.ZeroSumLimit
-public import Zeta23.GammaFacts.StirlingVert
-public import Zeta23.GammaFacts.Series
-public import Zeta23.GammaFacts.Complete
-public import Zeta23.RvM.Statement
-public import Zeta23.Assembly
-
-
-@[expose] public section
+import Zeta23.XiPrime.ExplicitFormula
+import Zeta23.WeilEF.ZeroSumLimit
+import Zeta23.GammaFacts.StirlingVert
+import Zeta23.GammaFacts.Series
+import Zeta23.GammaFacts.Complete
+import Zeta23.RvM.Statement
+import Zeta23.Assembly
 
 open scoped BigOperators ComplexConjugate
 open Complex MeasureTheory Set Filter Topology Asymptotics

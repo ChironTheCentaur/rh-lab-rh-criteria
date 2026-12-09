@@ -1,4 +1,11 @@
 /-
+Part of zeta-23-lean (https://github.com/anthropics/zeta-23-lean) at commit
+e1a4e6508154ea59f030480661590a9fe3018011, file Zeta23/Poisson/PaperFT.lean. Copyright (c) 2026 Anthropic, PBC.
+Released under the Apache License, Version 2.0 (LICENSE.zeta23, NOTICE.zeta23); not relicensed.
+Ported to Lean v4.35.0 / Mathlib 56a005855ea1 in ChironTheCentaur/rh-lab (problems/zeta23_v435/zeta23/Zeta23/Poisson/PaperFT.lean at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0);
+changes for the port, if any, are inside proofs or import lines. Any original header follows.
+-/
+/-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
@@ -8,16 +15,11 @@ The paper's Fourier convention and the bound [eq:hfbound].
 
 Reference: the paper, §2.1 [subsec:weil].
 -/
-module
-
-public import Mathlib.Analysis.Fourier.FourierTransform
-public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-public import Mathlib.Analysis.Calculus.Deriv.Support
-public import Mathlib.Analysis.Calculus.ContDiff.Deriv
-public import Zeta23.Defs
-
-
-@[expose] public section
+import Mathlib.Analysis.Fourier.FourierTransform
+import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import Mathlib.Analysis.Calculus.Deriv.Support
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Zeta23.Defs
 
 open Complex MeasureTheory Real Set Filter Topology
 open scoped FourierTransform

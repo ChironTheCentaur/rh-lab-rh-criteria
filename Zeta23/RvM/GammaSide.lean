@@ -1,4 +1,11 @@
 /-
+Part of zeta-23-lean (https://github.com/anthropics/zeta-23-lean) at commit
+e1a4e6508154ea59f030480661590a9fe3018011, file Zeta23/RvM/GammaSide.lean. Copyright (c) 2026 Anthropic, PBC.
+Released under the Apache License, Version 2.0 (LICENSE.zeta23, NOTICE.zeta23); not relicensed.
+Ported to Lean v4.35.0 / Mathlib 56a005855ea1 in ChironTheCentaur/rh-lab (problems/zeta23_v435/zeta23/Zeta23/RvM/GammaSide.lean at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0);
+changes for the port, if any, are inside proofs or import lines. Any original header follows.
+-/
+/-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
@@ -9,17 +16,12 @@ EXACTLY the paper's ∫μ:  (1/π)·Im ∫_L Γℝ'/Γℝ ds = ∫_{T₁}^{T₂}
 because Γℝ'/Γℝ is holomorphic on Re s > 0 (Cauchy–Goursat on [½,2]×[T₁,T₂] moves L to the critical-line
 segment) and Re Γℝ'/Γℝ(½+it) = ½ Re ψ(¼+it/2) − ½ log π = π·μ(t)  (Γℝ(s) = π^{−s/2}Γ(s/2), μ = Zeta23.mu).
 -/
-module
-
-public import Zeta23.RvM.Defs
-public import Mathlib.Analysis.Complex.CauchyIntegral
-public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-public import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
-public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-public import Mathlib.Analysis.Real.Pi.Bounds
-
-
-@[expose] public section
+import Zeta23.RvM.Defs
+import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.Analysis.Real.Pi.Bounds
 
 open Complex MeasureTheory Set
 open scoped Interval

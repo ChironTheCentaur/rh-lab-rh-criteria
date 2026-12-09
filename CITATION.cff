@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite it as below."
+title: "Criteria for the Riemann hypothesis in Lean 4: formal-conjectures' Li, Beurling–Nyman and Weil statements, and a library of equivalences"
+type: software
+authors:
+  - given-names: "Skyler"
+    family-names: "Niedzielski"
+    alias: "ChironTheCentaur"
+license: Apache-2.0
+version: "0.2.0"
+date-released: "2026-12-09"
+repository-code: "https://github.com/ChironTheCentaur/rh-lab-rh-criteria"
+keywords:
+  - Lean 4
+  - Mathlib
+  - Riemann hypothesis
+  - equivalent criteria
+  - analytic number theory
+  - formal verification
+abstract: >-
+  A standalone Lean 4 / Mathlib library of equivalences for the Riemann hypothesis (RiemannHypothesis <-> ...),
+  verified on Lean's three standard axioms with no hypotheses and 16 planted negative controls. Includes verbatim
+  proofs of google-deepmind/formal-conjectures' Li, Beurling-Nyman and Weil positivity criteria (v0.1.0), plus
+  21 classical criteria (Nyman, Baez-Duarte, Volchkov, Weil/Bombieri, Franel/Landau Farey, Landau Mertens/Liouville,
+  Riesz, Li, Sekatskii generalized Li, Salem, Bagchi Hardy space and strong recurrence, Zagier horocycle, Amoroso,
+  Lagarias/Sondow-Dumitrescu |xi| monotonicity, Lagarias differenced xi / Hermite-Biehler) and the 30-condition
+  master TFAE equivalence (UnifyMaster.master_tfae_full). The Riemann hypothesis itself is not proved here.
+  Written with AI assistance (Claude, by Anthropic).

@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/Lagarias.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+/-
 Lagarias's positivity criterion (1999): RH holds if and only if Re ξ'/ξ(s) > 0 for every s with
 Re s > 1/2 at which ξ(s) ≠ 0, where ξ(s) = s(s − 1)/2 · Λ₀(s) + 1/2 is Riemann's ξ-function
 (Mathlib's `completedRiemannZeta₀`; this equals ½ s(s − 1) π^{−s/2} Γ(s/2) ζ(s)).
@@ -9,13 +15,8 @@ Re s > 1/2 at which ξ(s) ≠ 0, where ξ(s) = s(s − 1)/2 · Λ₀(s) + 1/2 is
     β + iγ with β > 1/2 would force ξ(σ + iγ) = 0 on all of (1/2, β], infinitely many zeros in a
     bounded window, which is impossible.
 -/
-module
-
-public import Zeta23.XiPrime.ExplicitFormula.ZeroFree
-public import LeanClassics.PsiCriterion
-
-
-@[expose] public section
+import Zeta23.XiPrime.ExplicitFormula.ZeroFree
+import LeanClassics.PsiCriterion
 
 open Complex
 

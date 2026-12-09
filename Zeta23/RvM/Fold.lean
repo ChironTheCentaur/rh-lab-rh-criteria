@@ -1,4 +1,11 @@
 /-
+Part of zeta-23-lean (https://github.com/anthropics/zeta-23-lean) at commit
+e1a4e6508154ea59f030480661590a9fe3018011, file Zeta23/RvM/Fold.lean. Copyright (c) 2026 Anthropic, PBC.
+Released under the Apache License, Version 2.0 (LICENSE.zeta23, NOTICE.zeta23); not relicensed.
+Ported to Lean v4.35.0 / Mathlib 56a005855ea1 in ChironTheCentaur/rh-lab (problems/zeta23_v435/zeta23/Zeta23/RvM/Fold.lean at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0);
+changes for the port, if any, are inside proofs or import lines. Any original header follows.
+-/
+/-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
@@ -17,15 +24,10 @@ Combined with Zeta23.RvM.rectangleIntegral'_logDeriv_completedZeta_eq_Ncount (Co
 The conj-symmetry lemmas for Gammaℝ and Λ'/Λ (section ConjSymmetry) live here rather than in
 MainTerm.lean so that both files can use them.
 -/
-module
-
-public import Zeta23.RvM.Defs
-public import Zeta23.RvM.CountByIntegral
-public import Zeta23.WeilEF.XiLogDeriv
-public import Zeta23.FromPNTPlus.ZetaConj
-
-
-@[expose] public section
+import Zeta23.RvM.Defs
+import Zeta23.RvM.CountByIntegral
+import Zeta23.WeilEF.XiLogDeriv
+import Zeta23.FromPNTPlus.ZetaConj
 
 open Complex MeasureTheory Set intervalIntegral
 

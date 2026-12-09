@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/NymanConverse.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+/-
 Nyman's criterion (1950), necessary direction, and the full equivalence. Under RH the constant 1 is
 a limit in L²(0, 1) of functions ∑ c_k {θ_k / x} with 0 < θ_k ≤ 1 and ∑ c_k θ_k = 0; with
 `Nyman.riemannHypothesis_of_nyman` this gives RH ⇔ Nyman's criterion.
@@ -16,16 +22,11 @@ Proof (Nyman's argument with Bagchi's choice of coefficients and a smooth cut-of
   Lindelöf under RH (`RHLindelof.lindelof_of_riemannHypothesis`).
 * Third term: D(1+ε) → 1/ζ(1+ε) as N → ∞ and |1/ζ(1+ε)| ≤ ε (`one_div_sub_one_le_norm_zeta`).
 -/
-module
-
-public import LeanClassics.Nyman
-public import LeanClassics.NymanPlancherel
-public import LeanClassics.NymanRatio
-public import LeanClassics.NymanSmooth
-public import LeanClassics.ZetaRealBounds
-
-
-@[expose] public section
+import LeanClassics.Nyman
+import LeanClassics.NymanPlancherel
+import LeanClassics.NymanRatio
+import LeanClassics.NymanSmooth
+import LeanClassics.ZetaRealBounds
 
 open Complex Real Set Filter Topology MeasureTheory
 open scoped ArithmeticFunction.Moebius
@@ -36,7 +37,7 @@ namespace LeanClassics.Nyman.Converse
 
 /-! ### 1. The Mellin transform of a Nyman function -/
 
-/-- For `0 < Re s < 1` and `∑ c_k θ_k = 0`:
+/-- For `0 < θ_k ≤ 1`, `0 < Re s < 1` and `∑ c_k θ_k = 0`:
 `∫₀¹ (1 − ∑ c_k {θ_k/x}) x^{s−1} dx = (1 + ζ(s) ∑ c_k θ_k^s)/s`. -/
 theorem mellin_nyman {n : ℕ} (c : Fin n → ℂ) (θ : Fin n → ℝ) (hθ : ∀ k, 0 < θ k ∧ θ k ≤ 1)
     (hsum : ∑ k, c k * (θ k : ℂ) = 0) {s : ℂ} (hs : 0 < s.re) (hs1 : s.re < 1) :
@@ -132,7 +133,7 @@ lemma sum_cN_θN (ε N : ℝ) (hM : 0 < Mn N) : ∑ k, cN ν ε N k * (θN N k :
     ring
   rw [this]; ring
 
-/-- `S(x) = 0` for `x ≥ 3`. -/
+/-- For ν supported in `[1/2, 2]`: `S(x) = 0` for `x ≥ 3`. -/
 lemma S_eq_zero (suppν : ν.support ⊆ Icc (1 / 2) 2) {x : ℝ} (hx : 3 ≤ x) : S ν x = 0 := by
   obtain ⟨c, -, hc, h⟩ := Smooth1Properties_above suppν
   refine h (1 / 2) x ⟨by norm_num, by norm_num⟩ ?_
@@ -140,7 +141,7 @@ lemma S_eq_zero (suppν : ν.support ⊆ Icc (1 / 2) 2) {x : ℝ} (hx : 3 ≤ x)
   have := Real.log_two_lt_d9
   linarith
 
-/-- `D` is the finite sum over `n ≤ Mn N`. -/
+/-- For ν supported in `[1/2, 2]` and `N > 0`, `D` is the finite sum over `n ≤ Mn N`. -/
 lemma D_eq_sum (suppν : ν.support ⊆ Icc (1 / 2) 2) {N : ℝ} (hN : 0 < N) (w : ℂ) :
     D ν N w = ∑ k : Fin (Mn N), (μ (k + 1) : ℂ) * ((k : ℂ) + 1) ^ (-w) *
       (S ν (((k : ℝ) + 1) / N) : ℂ) := by
@@ -158,7 +159,7 @@ lemma D_eq_sum (suppν : ν.support ⊆ Icc (1 / 2) 2) {N : ℝ} (hN : 0 < N) (w
       linarith
     simp [S_eq_zero ν suppν h3]
 
-/-- `∑ c_k θ_k^s = D(1 + ε) − D(s + ε)`. -/
+/-- For ν supported in `[1/2, 2]` and `N > 0`: `∑ c_k θ_k^s = D(1 + ε) − D(s + ε)`. -/
 lemma sum_cN_cpow (suppν : ν.support ⊆ Icc (1 / 2) 2) {ε N : ℝ} (hN : 0 < N) (hM : 0 < Mn N)
     (s : ℂ) : ∑ k, cN ν ε N k * (θN N k : ℂ) ^ s = D ν N (1 + ε) - D ν N (s + ε) := by
   rw [D_eq_sum ν suppν hN, D_eq_sum ν suppν hN]
@@ -357,7 +358,8 @@ lemma norm_inv_zeta_le {ε : ℝ} (hε : 0 < ε) : ‖(riemannZeta (1 + ε))⁻�
   calc ‖riemannZeta (1 + ε)‖⁻¹ ≤ (1 / ε)⁻¹ := inv_anti₀ (by positivity) h
     _ = ε := by rw [one_div, inv_inv]
 
-/-- `D(1 + ε) → 1/ζ(1 + ε)` as `N → ∞`. -/
+/-- For a nonnegative ν supported in `[1/2, 2]` with `∫ ν(x)/x dx = 1`, and `ε > 0`:
+`D(1 + ε) → 1/ζ(1 + ε)` as `N → ∞`. -/
 lemma D_tendsto (suppν : ν.support ⊆ Icc (1 / 2) 2) (νpos : ∀ x > 0, 0 ≤ ν x)
     (mass_one : ∫ x in Ioi (0 : ℝ), ν x / x = 1) {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun N : ℝ => D ν N (1 + ε)) atTop (𝓝 (riemannZeta (1 + ε))⁻¹) := by

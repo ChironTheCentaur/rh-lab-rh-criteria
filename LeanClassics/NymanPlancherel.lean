@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/NymanPlancherel.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+/-
 Plancherel's identity for integrable square-integrable functions on ℝ, and its Mellin form on the
 line Re s = 1/2:
 
@@ -15,14 +21,9 @@ with the pointwise transform: as tempered distributions `𝓕 F = 𝓕 (F as a d
 integrals against every such `g` agree almost everywhere (`ae_eq_of_integral_contDiff_smul_eq`), and
 the isometry gives the identity. The Mellin form substitutes `x = e^{−u}` (`mellin_eq_fourier`).
 -/
-module
-
-public import Mathlib.Analysis.Fourier.LpSpace
-public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
-public import Mathlib.Analysis.MellinInversion
-
-
-@[expose] public section
+import Mathlib.Analysis.Fourier.LpSpace
+import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+import Mathlib.Analysis.MellinInversion
 
 open MeasureTheory FourierTransform Complex Set
 open scoped ContDiff

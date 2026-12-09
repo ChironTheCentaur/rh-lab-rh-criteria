@@ -1,11 +1,13 @@
-module
-
-public import LeanClassics.ZeroSumConstant
-public import LeanClassics.HadamardProduct
-public import LeanClassics.TrivialZeros
-public import LeanClassics.ZeroSums
-
-
+/-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/LiCriterion.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+import LeanClassics.ZeroSumConstant
+import LeanClassics.HadamardProduct
+import LeanClassics.TrivialZeros
+import LeanClassics.ZeroSums
 
 /-
 Li's criterion (X.-J. Li, J. Number Theory 65 (1997) 325–333), in the zero-sum form of Bombieri and
@@ -39,7 +41,6 @@ are at most (n + n²(1 + δ)ⁿ)/|ρ|²; the remaining finitely many are at most
 compactness of the torus, infinitely many n have Re((w/M)ⁿ) ≥ 1/2 for every ρ ∈ S, and for such n
 the S-terms are at most 1 − Mⁿ/2, which beats the rest: λ_n < 0.
 -/
-@[expose] public section
 
 open Complex Filter Topology
 

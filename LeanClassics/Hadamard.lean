@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/Hadamard.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+/-
 Hadamard's partial-fraction expansion of ξ′/ξ (Davenport, Multiplicative Number Theory, ch. 12, (8)):
 for every s with ξ(s) ≠ 0,
 
@@ -13,12 +19,7 @@ Re ξ′/ξ(s) = ∑ m_ρ Re 1/(s−ρ), and ∑ m_ρ Re(1/ρ) = 1 + γ/2 − ½
 f = ξ′/ξ − G + (1 + γ/2 − ½ log 4π) has real part 0 on U. By the open mapping theorem f is constant,
 and f(0) = 0 since ξ′/ξ(0) = −ξ′/ξ(1) = −Λ₀(1) and G(0) = 0.
 -/
-module
-
-public import LeanClassics.ZeroSumConstant
-
-
-@[expose] public section
+import LeanClassics.ZeroSumConstant
 
 open Complex Filter Topology
 

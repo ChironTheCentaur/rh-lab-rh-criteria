@@ -1,4 +1,11 @@
 /-
+Part of zeta-23-lean (https://github.com/anthropics/zeta-23-lean) at commit
+e1a4e6508154ea59f030480661590a9fe3018011, file Zeta23/FromPNTPlus/MellinCalculus.lean. Copyright (c) 2026 Anthropic, PBC.
+Released under the Apache License, Version 2.0 (LICENSE.zeta23, NOTICE.zeta23); not relicensed.
+Ported to Lean v4.35.0 / Mathlib 56a005855ea1 in ChironTheCentaur/rh-lab (problems/zeta23_v435/zeta23/Zeta23/FromPNTPlus/MellinCalculus.lean at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0);
+changes for the port, if any, are inside proofs or import lines. Any original header follows.
+-/
+/-
 Ported from https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
 at commit 6a380f0c4658c04a420a9eb00b1ed62a1e3fde01 (tag v4.32.2), file
 PrimeNumberTheoremAnd/MellinCalculus.lean.
@@ -12,18 +19,13 @@ v4.29.0 port (commit 10e1218932db7e2432aa5881d750acb819e91f19) when the project
 moved to Lean v4.32.2 / Mathlib 905b95818eb32af7874a58b427f50c1711a5e96c.
 Modified 2026 by Anthropic PBC.
 -/
-module
-
-public import Batteries.Tactic.Lemma
-public import Mathlib.Algebra.GroupWithZero.Units.Basic
-public import Mathlib.Analysis.MellinTransform
-public import Mathlib.MeasureTheory.Integral.IntegrableOn
-public import Mathlib.Tactic.Bound
-public import Mathlib.Tactic.GCongr
-public import Zeta23.FromPNTPlus.Auxiliary
-
-
-@[expose] public section
+import Batteries.Tactic.Lemma
+import Mathlib.Algebra.GroupWithZero.Units.Basic
+import Mathlib.Analysis.MellinTransform
+import Mathlib.MeasureTheory.Integral.IntegrableOn
+import Mathlib.Tactic.Bound
+import Mathlib.Tactic.GCongr
+import Zeta23.FromPNTPlus.Auxiliary
 
 open scoped ContDiff
 

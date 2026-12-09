@@ -1,4 +1,11 @@
 /-
+Part of zeta-23-lean (https://github.com/anthropics/zeta-23-lean) at commit
+e1a4e6508154ea59f030480661590a9fe3018011, file Zeta23/Assembly.lean. Copyright (c) 2026 Anthropic, PBC.
+Released under the Apache License, Version 2.0 (LICENSE.zeta23, NOTICE.zeta23); not relicensed.
+Ported to Lean v4.35.0 / Mathlib 56a005855ea1 in ChironTheCentaur/rh-lab (problems/zeta23_v435/zeta23/Zeta23/Assembly.lean at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0);
+changes for the port, if any, are inside proofs or import lines. Any original header follows.
+-/
+/-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
@@ -7,21 +14,17 @@ SPDX-License-Identifier: Apache-2.0
 Part of the Zeta23 formalization of
   "More than two thirds of the zeros of the Riemann zeta function lie on the critical line".
 -/
-module
-
-public import Zeta23.LinAlg
-public import Zeta23.Defs
-public import Zeta23.Defs.Counting
-public import Zeta23.Assembly.Inputs
-public import Zeta23.Hypotheses
-public import Zeta23.PrimeSideTemp
-public import Zeta23.TracesBoundsE
-public import Mathlib.Analysis.Matrix.Normed
-public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-public import Mathlib.Analysis.Complex.ExponentialBounds
-public import Mathlib.Analysis.Real.Pi.Bounds
-
-
+import Zeta23.LinAlg
+import Zeta23.Defs
+import Zeta23.Defs.Counting
+import Zeta23.Assembly.Inputs
+import Zeta23.Hypotheses
+import Zeta23.PrimeSideTemp
+import Zeta23.TracesBoundsE
+import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
 # §4 "The counting inequalities" and §6 "Proofs of Theorems A, B, C" — assembly
@@ -58,8 +61,6 @@ taper constant `a` must cancel in `tr Ĝ = N + O(√X / a)`.
 Scalar field: `ZeroSide.lean` works over `ℂ` (the inertia argument lives on `ℂ^d`); Part A is kept
 `RCLike`-generic like `RHLinalg` and is instantiated at `ℂ` in Part F.
 -/
-
-@[expose] public section
 
 noncomputable section
 

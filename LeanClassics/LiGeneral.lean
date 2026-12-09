@@ -1,9 +1,11 @@
-module
-
-public import LeanClassics.LiCriterion
-public import LeanClassics.RealZeros
-
-
+/-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/LiGeneral.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+import LeanClassics.LiCriterion
+import LeanClassics.RealZeros
 
 /-
 Sekatskii's generalized Li criterion (S. K. Sekatskii, "Generalized Bombieri–Lagarias' theorem and
@@ -28,7 +30,6 @@ Re z_ρ − 1/2 = (Re ρ − 1/2)/(2a − 1). A zero off the line, or its reflec
 Re z_ρ < 1/2 whatever the sign of 2a − 1. ρ + a − 1 ≠ 0 because ζ has no real zeros in (0, 1)
 (`RealZeros.riemannZeta_ne_zero_of_mem_Ioo`).
 -/
-@[expose] public section
 
 open Complex Filter Topology
 
@@ -518,7 +519,7 @@ theorem liCoeffGen_nonneg_of_RH {a : ℝ} (ha : a ≠ 1 / 2) (hRH : RiemannHypot
   rw [liCoeffGen_eq ha]
   exact blSum_nonneg (fun ρ => mult_nonneg ρ) (zs_ne_zero ha) (re_zs_of_RH ha hRH) n
 
-/-- A zero off the critical line makes k_{n,a} negative for arbitrarily large n. -/
+/-- For a ≠ 1/2, a zero off the critical line makes k_{n,a} negative for arbitrarily large n. -/
 theorem exists_liCoeffGen_neg {a : ℝ} (ha : a ≠ 1 / 2) (hRH : ¬RiemannHypothesis) (L : ℕ) :
     ∃ n ≥ L, liCoeffGen a n < 0 := by
   obtain ⟨ρ, hρ⟩ := exists_re_zs_lt ha hRH
@@ -526,7 +527,7 @@ theorem exists_liCoeffGen_neg {a : ℝ} (ha : a ≠ 1 / 2) (hRH : ¬RiemannHypot
     summable_mult_div_normSq_zs (finite_norm_zs_lt ha) hρ L
   exact ⟨n, hn, by rw [liCoeffGen_eq ha]; exact hneg⟩
 
-/-- For n ≥ 1 some zero has ((ρ − a)/(ρ + a − 1))ⁿ ≠ 1: ρ ↦ 1 − 1/z_ρ is injective and there are only
+/-- For a ≠ 1/2 and n ≥ 1 some zero has ((ρ − a)/(ρ + a − 1))ⁿ ≠ 1: ρ ↦ 1 − 1/z_ρ is injective and there are only
 n n-th roots of unity. -/
 lemma exists_pow_ne_one_gen {a : ℝ} (ha : a ≠ 1 / 2) {n : ℕ} (hn : 1 ≤ n) :
     ∃ ρ : StripZero, (1 - 1 / zs a ρ) ^ n ≠ 1 := by
@@ -547,7 +548,7 @@ lemma exists_pow_ne_one_gen {a : ℝ} (ha : a ≠ 1 / 2) {n : ℕ} (hn : 1 ≤ n
   have : Finite StripZero := Finite.of_injective f hf
   exact not_finite StripZero
 
-/-- Under RH, k_{n,a} > 0 for every n ≥ 1. -/
+/-- Under RH, for a ≠ 1/2, k_{n,a} > 0 for every n ≥ 1. -/
 theorem liCoeffGen_pos_of_RH {a : ℝ} (ha : a ≠ 1 / 2) (hRH : RiemannHypothesis) {n : ℕ}
     (hn : 1 ≤ n) : 0 < liCoeffGen a n := by
   obtain ⟨ρ, hρ⟩ := exists_pow_ne_one_gen ha hn
@@ -571,7 +572,7 @@ theorem riemannHypothesis_iff_liCoeffGen_pos {a : ℝ} (ha : a ≠ 1 / 2) :
   ⟨fun hRH _ hn => liCoeffGen_pos_of_RH ha hRH hn, fun h =>
     (riemannHypothesis_iff_liCoeffGen_nonneg ha).2 fun n hn => (h n hn).le⟩
 
-/-- Off RH, k_{n,a} < 0 for infinitely many n. -/
+/-- For a ≠ 1/2, off RH, k_{n,a} < 0 for infinitely many n. -/
 theorem frequently_liCoeffGen_neg {a : ℝ} (ha : a ≠ 1 / 2) (hRH : ¬RiemannHypothesis) :
     ∃ᶠ n in atTop, liCoeffGen a n < 0 :=
   frequently_atTop.2 fun L => exists_liCoeffGen_neg ha hRH L

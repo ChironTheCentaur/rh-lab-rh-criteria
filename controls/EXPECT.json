@@ -1,0 +1,160 @@
+{
+ "controls/AmorosoPlant.lean": [
+  9,
+  11,
+  14,
+  17,
+  20,
+  23,
+  26,
+  29
+ ],
+ "controls/BaezDuarteSpanPlant.lean": [
+  9,
+  13,
+  17,
+  23,
+  27,
+  30,
+  33,
+  36,
+  40
+ ],
+ "controls/BagchiConversePlant.lean": [
+  8,
+  10,
+  12,
+  14,
+  16,
+  18,
+  20,
+  22
+ ],
+ "controls/BagchiPlant.lean": [
+  9,
+  15,
+  20,
+  25,
+  29,
+  34,
+  37,
+  43,
+  46
+ ],
+ "controls/FCCriteriaPlant.lean": [
+  13,
+  17,
+  22,
+  27,
+  31,
+  35,
+  40
+ ],
+ "controls/FCLiPlant.lean": [
+  7,
+  9,
+  11,
+  13,
+  16,
+  18
+ ],
+ "controls/HorocycleZagierPlant.lean": [
+  12,
+  16,
+  19,
+  23,
+  26
+ ],
+ "controls/LandauLiouvillePlant.lean": [
+  11,
+  15,
+  19,
+  23,
+  26,
+  28
+ ],
+ "controls/LiGeneralPlant.lean": [
+  8,
+  12,
+  15,
+  19,
+  23,
+  27,
+  31,
+  35
+ ],
+ "controls/NymanPlant.lean": [
+  11,
+  18,
+  24,
+  28,
+  33,
+  38,
+  46,
+  54
+ ],
+ "controls/SalemConversePlant.lean": [
+  7,
+  11,
+  14,
+  17,
+  21,
+  24,
+  27
+ ],
+ "controls/UnifyPsiPlant.lean": [
+  9,
+  13,
+  18,
+  22,
+  27,
+  32,
+  37,
+  42,
+  46,
+  50,
+  54,
+  58,
+  62,
+  66,
+  70
+ ],
+ "controls/VolConversePlant.lean": [
+  9,
+  12,
+  15,
+  17,
+  24,
+  31,
+  33,
+  36
+ ],
+ "controls/WeilPlant.lean": [
+  10,
+  13,
+  19,
+  21,
+  24,
+  28,
+  31,
+  34
+ ],
+ "controls/XiDifferencePlant.lean": [
+  7,
+  9,
+  11,
+  13,
+  15,
+  17,
+  19,
+  21
+ ],
+ "controls/XiMonotoneFullPlant.lean": [
+  8,
+  11,
+  15,
+  19,
+  22,
+  26
+ ]
+}

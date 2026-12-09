@@ -1,4 +1,11 @@
 /-
+Part of zeta-23-lean (https://github.com/anthropics/zeta-23-lean) at commit
+e1a4e6508154ea59f030480661590a9fe3018011, file Zeta23/Taper/Strip.lean. Copyright (c) 2026 Anthropic, PBC.
+Released under the Apache License, Version 2.0 (LICENSE.zeta23, NOTICE.zeta23); not relicensed.
+Ported to Lean v4.35.0 / Mathlib 56a005855ea1 in ChironTheCentaur/rh-lab (problems/zeta23_v435/zeta23/Zeta23/Taper/Strip.lean at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0);
+changes for the port, if any, are inside proofs or import lines. Any original header follows.
+-/
+/-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
@@ -11,14 +18,9 @@ All three statements are proved here from the general-`f` bounds in Zeta23/Poiss
 and are consumed via `Zeta23.Params.norm_phiHat_*`.
 Reference: the paper, §2.1 [eq:hfbound], §4 [prop:tail].
 -/
-module
-
-public import Mathlib.Algebra.Order.Star.Real
-public import Mathlib.MeasureTheory.Integral.Bochner.Set
-public import Zeta23.Taper.Basic
-
-
-@[expose] public section
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.MeasureTheory.Integral.Bochner.Set
+import Zeta23.Taper.Basic
 
 open Complex MeasureTheory Real Set Filter Topology
 open scoped FourierTransform

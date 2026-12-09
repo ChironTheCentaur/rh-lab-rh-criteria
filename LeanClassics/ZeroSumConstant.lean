@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/ZeroSumConstant.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+/-
 The classical constant in the Hadamard product of ξ (Davenport, Multiplicative Number Theory, ch. 12):
 
   ∑_ρ m_ρ · Re(1/ρ) = 1 + γ/2 − (1/2) log 4π   (≈ 0.0230957),
@@ -10,12 +16,7 @@ absolutely (each term is nonnegative), so it is a `HasSum`, not a symmetric-limi
 Proof: zeta23's Re ξ'/ξ(s) = ∑ m_ρ (σ − β)/|s − ρ|² at s = 1, the reflection ρ ↦ 1 − ρ̄ of the zero
 set, and ξ'(1)/ξ(1) = Λ₀(1) = 1 + (γ − log 4π)/2 from Mathlib's `completedRiemannZeta₀_one`.
 -/
-module
-
-public import LeanClassics.Lagarias
-
-
-@[expose] public section
+import LeanClassics.Lagarias
 
 open Complex
 

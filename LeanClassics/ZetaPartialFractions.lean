@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/ZetaPartialFractions.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+/-
 The partial-fraction expansion of ζ′/ζ (Davenport, Multiplicative Number Theory, ch. 12, (17)):
 for s ≠ 0, 1 with ζ(s) ≠ 0,
 
@@ -10,12 +16,7 @@ zeros of ζ in the open critical strip with multiplicities.
 Proof: ζ(s) = 2ξ(s)/(s(s − 1)) · Γℝ(s)⁻¹ for s ≠ 0, 1, with 1/Γℝ entire; take logarithmic
 derivatives and insert Hadamard's partial fractions for ξ′/ξ (`hasSum_logDeriv_ξ`).
 -/
-module
-
-public import LeanClassics.Hadamard
-
-
-@[expose] public section
+import LeanClassics.Hadamard
 
 open Complex Filter Topology
 

@@ -1,4 +1,11 @@
 /-
+Part of zeta-23-lean (https://github.com/anthropics/zeta-23-lean) at commit
+e1a4e6508154ea59f030480661590a9fe3018011, file Zeta23/Main.lean. Copyright (c) 2026 Anthropic, PBC.
+Released under the Apache License, Version 2.0 (LICENSE.zeta23, NOTICE.zeta23); not relicensed.
+Ported to Lean v4.35.0 / Mathlib 56a005855ea1 in ChironTheCentaur/rh-lab (problems/zeta23_v435/zeta23/Zeta23/Main.lean at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0);
+changes for the port, if any, are inside proofs or import lines. Any original header follows.
+-/
+/-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
@@ -9,24 +16,19 @@ Instantiates the abstract §6 assembly (Zeta23.Assembly, over an arbitrary ZeroC
 nontrivial zeros of Mathlib's riemannZeta (Zeta23.zetaZeros), and performs the λ → 1⁻ and
 dyadic-summation wrappers. See Zeta23/Statement.lean for the definitions being talked about.
 -/
-module
-
-public import Zeta23.Statement.Seam
-public import Zeta23.Assembly
-public import Zeta23.Hypotheses.GzGp
-public import Zeta23.Statement.SeamClosed
-public import Zeta23.Defs.Profile
-public import Zeta23.Taper.Params
-public import Zeta23.Tail
-public import Zeta23.Tail.Package
-public import Zeta23.ZeroSide
-public import Zeta23.Poisson
-public import Zeta23.PrimeSideTemp
-public import Zeta23.ExplicitFormula.Bridge
-public import Zeta23.Chebyshev
-
-
-@[expose] public section
+import Zeta23.Statement.Seam
+import Zeta23.Assembly
+import Zeta23.Hypotheses.GzGp
+import Zeta23.Statement.SeamClosed
+import Zeta23.Defs.Profile
+import Zeta23.Taper.Params
+import Zeta23.Tail
+import Zeta23.Tail.Package
+import Zeta23.ZeroSide
+import Zeta23.Poisson
+import Zeta23.PrimeSideTemp
+import Zeta23.ExplicitFormula.Bridge
+import Zeta23.Chebyshev
 
 open Filter Topology
 

@@ -1,16 +1,17 @@
 /-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/RealZeros.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+/-
 ζ has no zeros on the real segment (0, 1): in fact Re ζ(σ) ≤ 1 − 1/(1 − σ) < 0 there.
 
 From the Euler–Maclaurin form (`riemannZeta0` with N = 1, PrimeNumberTheoremAnd as vendored in zeta23):
   ζ(s) = 1 − 1/(1 − s) − 1/2 + s ∫_1^∞ (⌊x⌋ + 1/2 − x) x^{−s−1} dx   (Re s > 0, s ≠ 1),
 and |⌊x⌋ + 1/2 − x| ≤ 1/2 bounds the last term by σ · (1/2) · (1/σ) = 1/2 at s = σ.
 -/
-module
-
-public import Zeta23.FromPNTPlus.ZetaBounds
-
-
-@[expose] public section
+import Zeta23.FromPNTPlus.ZetaBounds
 
 open Complex MeasureTheory Set
 
@@ -45,8 +46,8 @@ lemma integral_term_bound {σ : ℝ} (h0 : 0 < σ) :
       ≤ σ * (1 / 2 * (1 / σ)) := mul_le_mul_of_nonneg_left hI h0.le
     _ = 1 / 2 := by field_simp
 
-/-- **ζ is negative on (0, 1)**, in the sense Re ζ(σ) ≤ 1 − 1/(1 − σ) < 0; in particular ζ has no
-zeros on the real segment (0, 1). -/
+/-- **ζ is negative on (0, 1)**: Re ζ(σ) < 0 for 0 < σ < 1 (the proof gives Re ζ(σ) ≤ 1 − 1/(1 − σ), but
+only negativity is stated); in particular ζ has no zeros on the real segment (0, 1). -/
 theorem riemannZeta_re_neg_of_mem_Ioo {σ : ℝ} (h0 : 0 < σ) (h1 : σ < 1) :
     (riemannZeta σ).re < 0 := by
   have hne : (σ : ℂ) ≠ 1 := by

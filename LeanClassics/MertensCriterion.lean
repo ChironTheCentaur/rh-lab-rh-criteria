@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/MertensCriterion.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+/-
 Littlewood's criterion (1912), the sufficient direction: if the Mertens function satisfies
 M(x) = ∑_{n ≤ x} μ(n) = O(x^{1/2+ε}) for every ε > 0, then the Riemann hypothesis holds
 (Mathlib's `RiemannHypothesis`).
@@ -11,12 +17,7 @@ with ζ₁(s) = (s − 1)ζ(s) entire (`riemannZeta₁`), is holomorphic on the 
 Re s > 1, hence everywhere on Re s > 1/2 by the identity theorem. A zero s ≠ 1 of ζ there would give
 Φ(s) = −(s − 1) ≠ 0. Zeros with Re s < 1/2 reflect to Re s > 1/2 through Λ(s) = Λ(1 − s).
 -/
-module
-
-public import Mathlib
-
-
-@[expose] public section
+import Mathlib
 
 open Filter Asymptotics Complex ArithmeticFunction
 open scoped ArithmeticFunction.Moebius LSeries.notation

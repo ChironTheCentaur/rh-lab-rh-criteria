@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/RHZetaBounds.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+/-
 Under the Riemann hypothesis, ζ(s) and 1/ζ(s) are both O(|t|^ε) on each line Re s = σ with
 1/2 < σ ≤ 1 (Littlewood 1912; Titchmarsh, *The Theory of the Riemann Zeta-Function*, §14.2).
 
@@ -7,12 +13,7 @@ holomorphic logarithm of ζ(2 + it + z)) gives |log ζ(σ + it)| ≤ ε log t fo
 |ζ| by 2t^ε and |ζ|⁻¹ by 3t^ε. Negative t follow by conjugation, and the bounded range
 3 ≤ |t| ≤ T by compactness, since ζ is continuous and, under RH, nonzero there.
 -/
-module
-
-public import LeanClassics.RHLindelof
-
-
-@[expose] public section
+import LeanClassics.RHLindelof
 
 open Complex Real Set Filter
 

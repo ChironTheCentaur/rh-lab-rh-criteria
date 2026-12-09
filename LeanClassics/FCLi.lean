@@ -1,9 +1,14 @@
-module
-
-public import LeanClassics.FCRHDefs
-public import LeanClassics.LiGeneral
-
-
+/-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/FCLi.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+The formal-conjectures statements and definitions in this file are copied verbatim from
+google-deepmind/formal-conjectures, FormalConjectures/Paper/RiemannHypothesisEquivalents.lean at commit 9097e2f9
+(Copyright The Formal Conjectures Authors, Apache License, Version 2.0); the pinned file is in controls/fc_pin/.
+-/
+import LeanClassics.FCRHDefs
+import LeanClassics.LiGeneral
 
 /-!
 # formal-conjectures' `li_criterion`, proved for its exact statement
@@ -36,8 +41,6 @@ Not proved here: `li_criterion_rhs` (`∀ n > 0, 0 < lambda n` with no hypothesi
 available by applying `li_criterion` to grh-lean's `riemannHypothesis` (label RESTS_ON_GRH, package
 `problems/rests_on_grh`).
 -/
-
-@[expose] public section
 
 namespace LeanClassics.FCRH
 

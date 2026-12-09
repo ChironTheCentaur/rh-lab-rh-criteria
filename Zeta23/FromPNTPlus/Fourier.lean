@@ -1,4 +1,11 @@
 /-
+Part of zeta-23-lean (https://github.com/anthropics/zeta-23-lean) at commit
+e1a4e6508154ea59f030480661590a9fe3018011, file Zeta23/FromPNTPlus/Fourier.lean. Copyright (c) 2026 Anthropic, PBC.
+Released under the Apache License, Version 2.0 (LICENSE.zeta23, NOTICE.zeta23); not relicensed.
+Ported to Lean v4.35.0 / Mathlib 56a005855ea1 in ChironTheCentaur/rh-lab (problems/zeta23_v435/zeta23/Zeta23/FromPNTPlus/Fourier.lean at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0);
+changes for the port, if any, are inside proofs or import lines. Any original header follows.
+-/
+/-
 Ported from https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
 at commit 6a380f0c4658c04a420a9eb00b1ed62a1e3fde01 (tag v4.32.2), file
 PrimeNumberTheoremAnd/Fourier.lean.
@@ -11,17 +18,12 @@ moved to Lean v4.32.2 / Mathlib 905b95818eb32af7874a58b427f50c1711a5e96c.
 Adjusted for Lean v4.33.0-rc2 / Mathlib 51e6992efd06: `Circle.norm_coe` supplied explicitly to two `simp` calls.
 Modified 2026 by Anthropic PBC.
 -/
-module
-
-public import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
-public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-public import Mathlib.Topology.ContinuousMap.Bounded.Basic
-public import Mathlib.Order.Filter.ZeroAndBoundedAtFilter
-public import Mathlib.Analysis.Fourier.FourierTransformDeriv
-public import Zeta23.FromPNTPlus.Sobolev
-
-
-@[expose] public section
+import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
+import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import Mathlib.Topology.ContinuousMap.Bounded.Basic
+import Mathlib.Order.Filter.ZeroAndBoundedAtFilter
+import Mathlib.Analysis.Fourier.FourierTransformDeriv
+import Zeta23.FromPNTPlus.Sobolev
 
 open FourierTransform Real Complex MeasureTheory Filter Topology BoundedContinuousFunction
   SchwartzMap VectorFourier BigOperators

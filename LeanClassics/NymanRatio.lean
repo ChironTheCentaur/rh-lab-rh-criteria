@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/NymanRatio.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+/-
 Under the Riemann hypothesis, |ζ| grows by at most a power of |t| when the line Re s = 1/2 + ε is
 moved to Re s = 1/2: there is K with
 
@@ -10,15 +16,10 @@ Re ξ′/ξ > 0 under RH (Lagarias, `Lagarias.rh_imp_pos`), |1/s| ≤ 2, |1/(s �
 compact rest. So Re ζ′/ζ(σ + it) ≥ −K log(|t| + 3), and σ ↦ |ζ(σ + it)|² e^{2Kσ log(|t|+3)} is
 nondecreasing on [1/2, 1/2 + ε].
 -/
-module
-
-public import LeanClassics.Lagarias
-public import LeanClassics.ZetaPartialFractions
-public import LeanClassics.RHLindelof
-public import Zeta23.XiPrime.ZeroCount.Y
-
-
-@[expose] public section
+import LeanClassics.Lagarias
+import LeanClassics.ZetaPartialFractions
+import LeanClassics.RHLindelof
+import Zeta23.XiPrime.ZeroCount.Y
 
 open Complex Set Filter Topology
 

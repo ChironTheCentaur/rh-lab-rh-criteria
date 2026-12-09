@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/RiemannVonMangoldt.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+/-
 The Riemann–von Mangoldt formula (von Mangoldt 1905):
 
   N(T) = (T / 2π) log (T / 2π) − T / 2π + O(log T),
@@ -20,14 +26,9 @@ F(2T) − F(T) = T·ell1(T)/(2π) holds exactly, so zeta23's dyadic Stirling est
 
 The statement uses only Mathlib's `riemannZeta`, `analyticOrderAt` and `finsum`.
 -/
-module
-
-public import Zeta23.RvM.Statement
-public import Zeta23.RvM.Backlund
-public import Zeta23.GammaFacts.Complete
-
-
-@[expose] public section
+import Zeta23.RvM.Statement
+import Zeta23.RvM.Backlund
+import Zeta23.GammaFacts.Complete
 
 open Filter Complex
 open Zeta23 Zeta23.RvM

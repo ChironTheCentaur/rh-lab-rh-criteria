@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/TrivialZeros.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+/-
 Riemann (1859): outside the critical strip 0 < Re s < 1 the only zeros of ζ are the trivial zeros
 −2, −4, −6, …. Mathlib proves that the trivial zeros are zeros (`riemannZeta_neg_two_mul_nat_add_one`)
 but not that there are no others.
@@ -10,12 +16,7 @@ Proof: Re s ≥ 1 is Mathlib's `riemannZeta_ne_zero_of_one_le_re`. For Re s ≤ 
 s = 1 − w with Re w ≥ 1; the functional equation ζ(1 − w) = 2(2π)^{−w} Γ(w) cos(πw/2) ζ(w) has every
 factor nonzero except possibly cos(πw/2), which vanishes only at odd integers w.
 -/
-module
-
-public import LeanClassics.RealZeros
-
-
-@[expose] public section
+import LeanClassics.RealZeros
 
 open Complex
 

@@ -1,4 +1,11 @@
 /-
+Part of zeta-23-lean (https://github.com/anthropics/zeta-23-lean) at commit
+e1a4e6508154ea59f030480661590a9fe3018011, file Zeta23/PrimeSideA/EndsWeighted.lean. Copyright (c) 2026 Anthropic, PBC.
+Released under the Apache License, Version 2.0 (LICENSE.zeta23, NOTICE.zeta23); not relicensed.
+Ported to Lean v4.35.0 / Mathlib 56a005855ea1 in ChironTheCentaur/rh-lab (problems/zeta23_v435/zeta23/Zeta23/PrimeSideA/EndsWeighted.lean at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0);
+changes for the port, if any, are inside proofs or import lines. Any original header follows.
+-/
+/-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
@@ -11,12 +18,7 @@ Substrate for the 𝓔₂ bound [lem:ends], shared with EndsNu.lean (the
 ψ-weighted ν integrals, and the grid-domination lemmas reducing Σ_{k<d} ψ(τ−τ_k) to
 Σ_{j<d} ψ(Δ + jh), Δ = dist(τ, I).
 -/
-module
-
-public import Zeta23.PrimeSideA.EndsCore
-
-
-@[expose] public section
+import Zeta23.PrimeSideA.EndsCore
 
 noncomputable section
 

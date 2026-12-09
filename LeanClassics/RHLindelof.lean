@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/RHLindelof.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+/-
 Littlewood (1912): the Riemann hypothesis implies the Lindelöf hypothesis,
 |ζ(1/2 + it)| ≪_ε |t|^ε.
 
@@ -12,13 +18,8 @@ circles (from Mathlib's three-lines theorem via z = e^w) gives |J| ≪ (log t)^�
 with |ζ(it)| ≪ |t|^{1/2} log|t| on the left (the functional equation, `Lindelof`), then gives
 |ζ(1/2 + it)| ≪ |t|^{2δ + ε} log|t|.
 -/
-module
-
-public import LeanClassics.Lindelof
-public import Zeta23.FromPNTPlus.StrongPNTPrefix
-
-
-@[expose] public section
+import LeanClassics.Lindelof
+import Zeta23.FromPNTPlus.StrongPNTPrefix
 
 open Complex Real Set Filter Topology
 
@@ -198,7 +199,7 @@ lemma three_circles {J : ℂ → ℂ} {R r₁ r₂ r₃ a b : ℝ} (h1 : 0 < r�
 
 /-! ### The bound on the line Re s = 1/2 + 2δ -/
 
-/-- Z(σ) = ∑ (n+1)^{−σ} = ζ(σ). -/
+/-- Z(σ) = ∑ (n+1)^{−σ}, which equals ζ(σ) for σ > 1. -/
 def Z (σ : ℝ) : ℝ := ∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ σ
 
 lemma Z_nonneg (σ : ℝ) : 0 ≤ Z σ := tsum_nonneg fun n => by positivity
@@ -220,8 +221,9 @@ lemma theta_lt_one {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 4) : theta δ < 
     Real.log_lt_log (by linarith) (by linarith)
   rw [div_lt_one (by linarith)]; linarith
 
-/-- Under RH, for t ≥ 6: |ζ(1/2 + 2δ + it)| ≤ 2 exp((4M₁)^{1−θ} (6 log(6Kt)/δ)^θ), and
-|ζ(1/2 + 2δ + it)|⁻¹ ≤ 3 exp(the same). -/
+/-- Under RH, for 0 < δ ≤ 1/4, K ≥ 1 with |ζ(s)| ≤ K|Im s| on Re s ≥ 1/2, |Im s| ≥ 4, and t ≥ 6:
+|ζ(1/2 + 2δ + it)| ≤ 2 exp((4M₁)^{1−θ} (6 log(6Kt)/δ)^θ), and
+|ζ(1/2 + 2δ + it)|⁻¹ ≤ 3 exp(the same), where M₁ = log(3(Z(5/4)+1)) and θ = theta δ. -/
 lemma log_bound_on_line (hRH : RiemannHypothesis) {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 4)
     {K : ℝ} (hK : 1 ≤ K)
     (hKb : ∀ s : ℂ, 1 / 2 ≤ s.re → 4 ≤ |s.im| → ‖riemannZeta s‖ ≤ K * |s.im|)
@@ -408,7 +410,8 @@ lemma zeta_line_bound (hRH : RiemannHypothesis) {δ : ℝ} (hδ0 : 0 < δ) (hδ 
   exact ⟨hmain.1.trans (mul_le_mul_of_nonneg_left hX (by norm_num)),
     hmain.2.trans (mul_le_mul_of_nonneg_left hX (by norm_num))⟩
 
-/-- The bound on the whole line Re s = 1/2 + 2δ, for F(s) = (s − 1)ζ(s). -/
+/-- Under RH, for 0 < δ ≤ 1/4 and ε > 0: on the whole line Re s = 1/2 + 2δ,
+‖F(s)‖ ≤ C (1 + |t|)^{1+ε} log(|t| + 3) for F(s) = (s − 1)ζ(s). -/
 lemma F_line_b (hRH : RiemannHypothesis) {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 4)
     {ε : ℝ} (hε : 0 < ε) : ∃ C : ℝ, 0 ≤ C ∧ ∀ t : ℝ,
       ‖Lindelof.F (((1 / 2 + 2 * δ : ℝ) : ℂ) + t * I)‖ ≤

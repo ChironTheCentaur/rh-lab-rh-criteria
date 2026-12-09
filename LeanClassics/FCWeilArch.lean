@@ -1,11 +1,13 @@
-module
-
-public import LeanClassics.WeilPositivity
-public import Zeta23.GammaFacts.Complete
-public import Zeta23.GammaFacts.Mu
-public import Zeta23.ExplicitFormula.Bridge
-
-
+/-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/FCWeilArch.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+import LeanClassics.WeilPositivity
+import Zeta23.GammaFacts.Complete
+import Zeta23.GammaFacts.Mu
+import Zeta23.ExplicitFormula.Bridge
 
 /-!
 # The archimedean term of the explicit formula in formal-conjectures' form
@@ -25,8 +27,6 @@ where `archC` is `weilArchimedean` with complex values. Route:
 * on `x > 0`, `Σ_n e^{−2(n+1)x} = e^{−2x}/(1 − e^{−2x})`, and the leftover `2k(0) ∫_{x>0} e^{−x}/(1 + e^{−x}) dx` is
   `log 4 · k(0)`, which turns `γ + log π` into `log 4π + γ`.
 -/
-
-@[expose] public section
 
 open Complex MeasureTheory Set Filter Topology
 open scoped ComplexConjugate FourierTransform Real
@@ -59,7 +59,7 @@ lemma sub_I_mul_ne_zero {c : ℝ} (hc : c ≠ 0) (τ : ℝ) : (c : ℂ) - I * τ
 lemma neg_sub_I_mul_ne_zero {c : ℝ} (hc : c ≠ 0) (τ : ℝ) : (-c : ℂ) - I * τ ≠ 0 := by
   intro h; have := congrArg Complex.re h; simp at this; exact hc this
 
-/-- `∫_ℝ e^{−c|u|} e^{−iτu} du = 2c/(c² + τ²)`. -/
+/-- For `c > 0`: `∫_ℝ e^{−c|u|} e^{−iτu} du = 2c/(c² + τ²)`. -/
 theorem integral_exp_neg_abs_mul {c : ℝ} (hc : 0 < c) (τ : ℝ) :
     ∫ u : ℝ, (Real.exp (-c * |u|) : ℂ) * cexp (-I * τ * u) = (w c τ : ℂ) := by
   have hIic : IntegrableOn (fun u : ℝ => cexp ((c - I * τ) * u)) (Iic 0) :=
@@ -121,7 +121,8 @@ theorem integrable_exp_neg_abs {c : ℝ} (hc : 0 < c) :
     Integrable (fun u : ℝ => (Real.exp (-c * |u|) : ℂ)) := by
   simpa using integrable_exp_neg_abs_mul hc 0
 
-/-- `∫ k(u) e^{−c|u|} du = (1/2π) ∫ h(τ) w_c(τ) dτ`. -/
+/-- For `k` continuous and integrable with integrable Fourier transform, and `c > 0`:
+`∫ k(u) e^{−c|u|} du = (1/2π) ∫ h(τ) w_c(τ) dτ`. -/
 theorem integral_mul_exp_neg_abs {k : ℝ → ℂ} (hk : Continuous k) (hki : Integrable k)
     (hFk : Integrable (𝓕 k)) {c : ℝ} (hc : 0 < c) :
     ∫ u : ℝ, k u * (Real.exp (-c * |u|) : ℂ) = (1 / (2 * π) : ℂ) * ∫ τ : ℝ, paperFT k τ * (w c τ : ℂ) := by
@@ -131,7 +132,7 @@ theorem integral_mul_exp_neg_abs {k : ℝ → ℂ} (hk : Continuous k) (hki : In
   simp only
   rw [integral_exp_neg_abs_mul hc]
 
-/-- Inversion at `0`: `k(0) = (1/2π) ∫ h`. -/
+/-- Inversion at `0` (for `k` continuous, integrable, with integrable Fourier transform): `k(0) = (1/2π) ∫ h`. -/
 theorem k_zero_eq {k : ℝ → ℂ} (hk : Continuous k) (hki : Integrable k) (hFk : Integrable (𝓕 k)) :
     k 0 = (1 / (2 * π) : ℂ) * ∫ τ : ℝ, paperFT k τ := by
   rw [paper_inversion hk hki hFk 0]
@@ -282,7 +283,7 @@ lemma integral_abs_split {k : ℝ → ℂ} (hk : Continuous k) (hkc : HasCompact
   simp only [hφ, abs_neg, abs_of_pos (show (0 : ℝ) < x from hx)]
   ring
 
-/-- `∫_{x>0} e^{−ax} dx = 1/a`. -/
+/-- For `a > 0`: `∫_{x>0} e^{−ax} dx = 1/a`. -/
 lemma integral_exp_neg_Ioi_zero' {a : ℝ} (ha : 0 < a) : ∫ x in Ioi (0 : ℝ), Real.exp (-a * x) = 1 / a := by
   rw [integral_exp_mul_Ioi (by linarith : -a < 0) 0]; simp
 
@@ -320,7 +321,8 @@ lemma geom_nonneg {x : ℝ} (hx : 0 < x) : 0 ≤ Real.exp (-2 * x) / (1 - Real.e
   have h1 : Real.exp (-2 * x) < 1 := Real.exp_lt_one_iff.mpr (by linarith)
   exact div_nonneg (Real.exp_pos _).le (by linarith)
 
-/-- `F(x) = 2k(0) − e^{−x/2}(k(x) + k(−x))` vanishes at `0` and is Lipschitz on `[0, ∞)`. -/
+/-- For `k ∈ C_c²(ℝ, ℂ)`, `F(x) = 2k(0) − e^{−x/2}(k(x) + k(−x))` satisfies `‖F(x)‖ ≤ L x` for `x ≥ 0`
+(it vanishes at `0` and grows at most linearly). -/
 lemma lipschitz_F {k : ℝ → ℂ} (hk2 : ContDiff ℝ 2 k) (hkc : HasCompactSupport k) :
     ∃ L : ℝ, ∀ x : ℝ, 0 ≤ x →
       ‖2 * k 0 - (Real.exp (-x / 2) : ℂ) * (k x + k (-x))‖ ≤ L * x := by
@@ -372,7 +374,7 @@ lemma lipschitz_F {k : ℝ → ℂ} (hk2 : ContDiff ℝ 2 k) (hkc : HasCompactSu
   rw [hF0, sub_zero, sub_zero] at this
   exact this
 
-/-- `∫_{x>0} e^{−x}/(1 + e^{−x}) dx = log 2`. -/
+/-- `x ↦ e^{−x}/(1 + e^{−x})` is integrable on `(0, ∞)` (its integral is `log 2`, `integral_log_two`). -/
 lemma integrableOn_log_two_integrand :
     IntegrableOn (fun x => Real.exp (-x) / (1 + Real.exp (-x))) (Ioi 0) := by
   refine (exp_neg_integrableOn_Ioi 0 one_pos).mono' ?_ ?_
@@ -404,7 +406,8 @@ lemma integral_log_two : ∫ x in Ioi (0 : ℝ), Real.exp (-x) / (1 + Real.exp (
     hc.continuousWithinAt hderiv hint htend]
   norm_num
 
-/-- `‖F(x)‖ e^{−2x}/(1 − e^{−2x})` is integrable on `(0, ∞)`. -/
+/-- For `k ∈ C_c²(ℝ, ℂ)`, `‖F(x)‖ e^{−2x}/(1 − e^{−2x})` is integrable on `(0, ∞)`, where
+`F(x) = 2k(0) − e^{−x/2}(k(x) + k(−x))`. -/
 lemma integrableOn_F_geom {k : ℝ → ℂ} (hk2 : ContDiff ℝ 2 k) (hkc : HasCompactSupport k) :
     IntegrableOn (fun x => ‖2 * k 0 - (Real.exp (-x / 2) : ℂ) * (k x + k (-x))‖ *
       (Real.exp (-2 * x) / (1 - Real.exp (-2 * x)))) (Ioi 0) := by
@@ -491,7 +494,7 @@ lemma jint_eq {x : ℝ} (hx : 0 < x) (k0 K : ℂ) :
   field_simp
   ring
 
-/-- **Part 2.** The digamma series of Part 1 equals `−archC k`. -/
+/-- **Part 2.** For `k ∈ C_c²(ℝ, ℂ)`, the digamma series of Part 1 equals `−archC k`. -/
 theorem series_eq_neg_archC {k : ℝ → ℂ} (hk2 : ContDiff ℝ 2 k) (hkc : HasCompactSupport k) :
     ((-Real.eulerMascheroniConstant - Real.log π : ℝ) : ℂ) * k 0
         - (∫ u : ℝ, k u * (Real.exp (-(1 / 2) * |u|) : ℂ))

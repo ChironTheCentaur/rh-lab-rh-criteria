@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/Lindelof.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+/-
 Lindelöf (1908), the convexity bound: for 0 ≤ σ ≤ 1 and |t| ≥ 3,
 
   |ζ(σ + it)| ≤ C · |t|^{(1−σ)/2} · log|t|,     in particular |ζ(1/2 + it)| ≪ |t|^{1/4} log|t|.
@@ -11,13 +17,8 @@ whose Gaussian factor localises at height t₀; a crude bound |ζ(s)| ≪ |t| e^
 (PNT+'s Euler–Maclaurin formula for Re s ≥ 1/2, the functional equation below) supplies the growth
 hypothesis.
 -/
-module
-
-public import LeanClassics.Lagarias
-public import Zeta23.FromPNTPlus.ZetaBounds
-
-
-@[expose] public section
+import LeanClassics.Lagarias
+import Zeta23.FromPNTPlus.ZetaBounds
 
 open Complex Real Set Filter
 
@@ -61,7 +62,7 @@ lemma norm_cos_one_sub {t : ℝ} :
   rw [this, Complex.cos_pi_div_two_sub, Complex.sin_mul_I, ← Complex.ofReal_sinh, norm_mul,
     Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs]
 
-/-- On the line Re s = 0: |ζ(it)| ≤ |t|^{1/2} |ζ(1 − it)|. -/
+/-- On the line Re s = 0, for t ≠ 0: |ζ(it)| ≤ |t|^{1/2} |ζ(1 − it)|. -/
 lemma norm_zeta_I_le {t : ℝ} (ht : t ≠ 0) :
     ‖riemannZeta (t * I)‖ ≤ Real.sqrt |t| * ‖riemannZeta (1 - t * I)‖ := by
   have hn : ∀ n : ℕ, (1 : ℂ) - t * I ≠ -n := by

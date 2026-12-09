@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/Nyman.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+/-
 Nyman's criterion (1950), sufficient direction. Let ρ(x) = {x} (fractional part). If the constant 1
 is a limit in L²(0, 1) of functions f(x) = ∑ c_k {θ_k / x} with 0 < θ_k ≤ 1 and ∑ c_k θ_k = 0, then
 RH holds.
@@ -13,13 +19,8 @@ is small. Zeros with Re < 1/2 are reflected by the functional equation; Re ≥ 1
 `riemannZeta_ne_zero_of_one_le_re`. The converse (RH ⇒ the approximation) and the full equivalence
 `Converse.riemannHypothesis_iff_nyman` are in `NymanConverse.lean`.
 -/
-module
-
-public import Zeta23.FromPNTPlus.ZetaBounds
-public import Mathlib.Analysis.MellinTransform
-
-
-@[expose] public section
+import Zeta23.FromPNTPlus.ZetaBounds
+import Mathlib.Analysis.MellinTransform
 
 open Complex MeasureTheory Set Filter
 

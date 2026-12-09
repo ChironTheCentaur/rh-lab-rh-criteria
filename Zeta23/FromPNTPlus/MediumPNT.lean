@@ -1,4 +1,11 @@
 /-
+Part of zeta-23-lean (https://github.com/anthropics/zeta-23-lean) at commit
+e1a4e6508154ea59f030480661590a9fe3018011, file Zeta23/FromPNTPlus/MediumPNT.lean. Copyright (c) 2026 Anthropic, PBC.
+Released under the Apache License, Version 2.0 (LICENSE.zeta23, NOTICE.zeta23); not relicensed.
+Ported to Lean v4.35.0 / Mathlib 56a005855ea1 in ChironTheCentaur/rh-lab (problems/zeta23_v435/zeta23/Zeta23/FromPNTPlus/MediumPNT.lean at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0);
+changes for the port, if any, are inside proofs or import lines. Any original header follows.
+-/
+/-
 Ported from https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
 at commit 6a380f0c4658c04a420a9eb00b1ed62a1e3fde01 (tag v4.32.2), file
 PrimeNumberTheoremAnd/MediumPNT.lean.
@@ -13,21 +20,14 @@ moved to Lean v4.32.2 / Mathlib 905b95818eb32af7874a58b427f50c1711a5e96c.
 Adjusted for Lean v4.33.0-rc2 / Mathlib 51e6992efd06: one redundant `rfl` after `simp` removed.
 Modified 2026 by Anthropic PBC.
 -/
-module
-
-public import Mathlib.Order.Interval.Set.UnorderedInterval
-public import Mathlib.Algebra.Order.Interval.Set.Group
-public import Zeta23.FromPNTPlus.MellinCalculus
-public import Zeta23.FromPNTPlus.ZetaBounds
-public import Zeta23.FromPNTPlus.ZetaConj
-public import Zeta23.FromPNTPlus.SmoothExistence
-public import Mathlib.Algebra.Group.Support
-public import Mathlib.Analysis.MellinInversion
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.NumberTheory.Chebyshev
-
-
-@[expose] public section
+import Zeta23.FromPNTPlus.MellinCalculus
+import Zeta23.FromPNTPlus.ZetaBounds
+import Zeta23.FromPNTPlus.ZetaConj
+import Zeta23.FromPNTPlus.SmoothExistence
+import Mathlib.Algebra.Group.Support
+import Mathlib.Analysis.MellinInversion
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.NumberTheory.Chebyshev
 
 set_option lang.lemmaCmd true
 
@@ -1832,8 +1832,9 @@ lemma I2Bound {SmoothingF : ℝ → ℝ}
           SmoothedChebyshevIntegrand SmoothingF ε X (↑σ - ↑T * I)‖ ≤
           C' * X / (ε * T) * |1 + (Real.log X)⁻¹ - σ₁| := by
         refine intervalIntegral.norm_integral_le_of_norm_le_const ?_
-        intro σ hσ
-        exact this σ (by rwa [uIoc_of_le interval_length_nonneg] at hσ)
+        convert this using 3
+        apply uIoc_of_le
+        exact interval_length_nonneg
       _ ≤ C' * X / (ε * T) * 2 := by
         apply mul_le_mul_of_nonneg_left
         · rw[abs_of_nonneg (sub_nonneg.mpr interval_length_nonneg)]

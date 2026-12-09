@@ -1,4 +1,11 @@
 /-
+Part of zeta-23-lean (https://github.com/anthropics/zeta-23-lean) at commit
+e1a4e6508154ea59f030480661590a9fe3018011, file Zeta23/Poisson.lean. Copyright (c) 2026 Anthropic, PBC.
+Released under the Apache License, Version 2.0 (LICENSE.zeta23, NOTICE.zeta23); not relicensed.
+Ported to Lean v4.35.0 / Mathlib 56a005855ea1 in ChironTheCentaur/rh-lab (problems/zeta23_v435/zeta23/Zeta23/Poisson.lean at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0);
+changes for the port, if any, are inside proofs or import lines. Any original header follows.
+-/
+/-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
@@ -23,18 +30,13 @@ Mathlib's Poisson summation `Real.tsum_eq_tsum_fourier_of_rpow_decay_of_summable
 (Σ_k G(k) = Σ_n 𝓕G(n)) then gives the claim; summability of n ↦ φ̂(τ−τ_n)φ̂(τ'−τ_n) comes from
 the decay |φ̂(r)| ≪ (1+r²)⁻¹, i.e. [eq:hfbound]/[eq:psidef].
 -/
-module
-
-public import Mathlib.Analysis.Fourier.PoissonSummation
-public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-public import Mathlib.MeasureTheory.Integral.Prod
-public import Zeta23.Defs
-public import Zeta23.Poisson.PaperFT
-public import Zeta23.Taper.Strip
-public import Zeta23.Taper.Fourier
-
-
-@[expose] public section
+import Mathlib.Analysis.Fourier.PoissonSummation
+import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+import Mathlib.MeasureTheory.Integral.Prod
+import Zeta23.Defs
+import Zeta23.Poisson.PaperFT
+import Zeta23.Taper.Strip
+import Zeta23.Taper.Fourier
 
 open Complex MeasureTheory Real Set Filter Topology Asymptotics
 open scoped FourierTransform

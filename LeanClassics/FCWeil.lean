@@ -1,8 +1,13 @@
-module
-
-public import LeanClassics.FCWeilBridge
-
-
+/-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/FCWeil.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+The formal-conjectures statements and definitions in this file are copied verbatim from
+google-deepmind/formal-conjectures, FormalConjectures/Paper/RiemannHypothesisEquivalents.lean at commit 9097e2f9
+(Copyright The Formal Conjectures Authors, Apache License, Version 2.0); the pinned file is in controls/fc_pin/.
+-/
+import LeanClassics.FCWeilBridge
 
 /-!
 # formal-conjectures' `weil_positivity_criterion`, proved
@@ -23,8 +28,6 @@ Route.
   test function `φ` is replaced by `τ_{−1}φ + τ_1φ − 2 cosh(1/2) φ`, whose transform is `(2 cos z − 2 cosh(1/2)) h_φ(z)`,
   zero at `±i/2` and nonzero at every `γ_ρ` (`|Im γ_ρ| < 1/2`).
 -/
-
-@[expose] public section
 
 noncomputable section
 
@@ -147,7 +150,7 @@ lemma test_re_im {f : ℝ → ℂ} (hf : Continuous f) (hfc : HasCompactSupport 
     simp only [RCLike.im_to_complex, Complex.im_mul_ofReal, Complex.zero_im] at this
     exact this
 
-/-- A real smooth compactly supported function, as FC's `C_c(ℝ, ℝ)`. -/
+/-- A real continuous compactly supported function, as an element of FC's `C_c(ℝ, ℝ)`. -/
 def toCc {a : ℝ → ℝ} (ha : Continuous a) (hac : HasCompactSupport a) : C_c(ℝ, ℝ) := ⟨⟨a, ha⟩, hac⟩
 
 /-- FC's right-hand side gives `Re W(f ⋆ f̃) ≥ 0` for every complex smooth compactly supported test function. -/

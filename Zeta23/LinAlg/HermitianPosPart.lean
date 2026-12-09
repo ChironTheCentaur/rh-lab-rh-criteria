@@ -1,4 +1,11 @@
 /-
+Part of zeta-23-lean (https://github.com/anthropics/zeta-23-lean) at commit
+e1a4e6508154ea59f030480661590a9fe3018011, file Zeta23/LinAlg/HermitianPosPart.lean. Copyright (c) 2026 Anthropic, PBC.
+Released under the Apache License, Version 2.0 (LICENSE.zeta23, NOTICE.zeta23); not relicensed.
+Ported to Lean v4.35.0 / Mathlib 56a005855ea1 in ChironTheCentaur/rh-lab (problems/zeta23_v435/zeta23/Zeta23/LinAlg/HermitianPosPart.lean at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0);
+changes for the port, if any, are inside proofs or import lines. Any original header follows.
+-/
+/-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
@@ -10,11 +17,7 @@ were produced first, as a self-contained development (namespace `RHLinalg`) acco
 like all Lean code in this repository, written by Claude, under the direction of the paper's authors — and are
 incorporated here unchanged; they have no upstream outside this project (see README § Provenance and attribution).
 -/
-module
-
-public import Zeta23.LinAlg.PosIndex
-
-
+import Zeta23.LinAlg.PosIndex
 
 /-!
 # Positive and negative parts of a Hermitian matrix
@@ -29,8 +32,6 @@ This is equivalent to the CFC `Q⁺`/`Q⁻` via `Matrix.IsHermitian.cfc_eq`, but
 the direct spectral construction keeps the eigenvalue bookkeeping explicit,
 which is what the rank–trace proof needs.
 -/
-
-@[expose] public section
 
 noncomputable section
 

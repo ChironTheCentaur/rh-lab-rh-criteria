@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/MertensRH.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+/-
 Under the Riemann hypothesis, the Mertens function satisfies M(x) = O(x^{1/2+ε}) for every ε > 0
 (Littlewood 1912). With `Mertens.littlewood_criterion` this makes Littlewood's criterion an
 equivalence: RH ⇔ M(x) = O(x^{1/2+ε}) for all ε > 0.
@@ -16,14 +22,9 @@ Proof.
 4. Smooth1(n/X) differs from 1_{n ≤ X} only for n within O(εX) of X; with ε = X^{−1/2},
    |M(X)| ≪ X^{1/2 + 2δ + η} + X^{1/2}.
 -/
-module
-
-public import LeanClassics.RHZetaBounds
-public import LeanClassics.MertensCriterion
-public import Zeta23.FromPNTPlus.MediumPNT
-
-
-@[expose] public section
+import LeanClassics.RHZetaBounds
+import LeanClassics.MertensCriterion
+import Zeta23.FromPNTPlus.MediumPNT
 
 open Complex Real Set Filter Topology
 open LeanClassics.RHLindelof
@@ -55,8 +56,9 @@ lemma rpow_mono_aux {a b θ θ' : ℝ} (ha : 0 < a) (hb : 0 < b) (h0 : 0 ≤ θ)
       linarith [show a ^ (1 - θ') * a ^ (θ' - θ) * b ^ θ = a ^ (1 - θ') * a ^ (θ' - θ) * b ^ θ from rfl]
     linarith
 
-/-- Under RH, for t ≥ 6 and 0 ≤ r ≤ 3/2 − 2δ:
-|ζ(2 − r + it)|⁻¹ ≤ 3 exp(4M₁ + (4M₁)^{1−θ}(6 log(6Kt)/δ)^θ). -/
+/-- Under RH, for 0 < δ ≤ 1/4, K ≥ 1 with |ζ(s)| ≤ K|Im s| for Re s ≥ 1/2, |Im s| ≥ 4, and t ≥ 6,
+0 ≤ r ≤ 3/2 − 2δ: |ζ(2 − r + it)|⁻¹ ≤ 3 exp(4M₁ + (4M₁)^{1−θ}(6 log(6Kt)/δ)^θ), where
+M₁ = log(3(Z(5/4)+1)) and θ = theta δ. -/
 lemma inv_bound_at (hRH : RiemannHypothesis) {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 4)
     {K : ℝ} (hK : 1 ≤ K)
     (hKb : ∀ s : ℂ, 1 / 2 ≤ s.re → 4 ≤ |s.im| → ‖riemannZeta s‖ ≤ K * |s.im|)
@@ -356,7 +358,7 @@ lemma G_differentiableAt (hRH : RiemannHypothesis) {s : ℂ} (hs : 1 / 2 < s.re)
   (differentiableAt_id.sub_const 1).div differentiable_riemannZeta₁.differentiableAt
     (zeta₁_ne_zero hRH hs)
 
-/-- Under RH, |G(σ + it)| ≤ C(1 + |t|)^η uniformly on 1/2 + 2δ ≤ σ ≤ 2. -/
+/-- Under RH, for 0 < δ ≤ 1/4 and η > 0: |G(σ + it)| ≤ C(1 + |t|)^η uniformly on 1/2 + 2δ ≤ σ ≤ 2. -/
 lemma G_bound (hRH : RiemannHypothesis) {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 4)
     {η : ℝ} (hη : 0 < η) : ∃ C : ℝ, 0 ≤ C ∧ ∀ σ t : ℝ, 1 / 2 + 2 * δ ≤ σ → σ ≤ 2 →
       ‖G (σ + t * I)‖ ≤ C * (1 + |t|) ^ η := by
@@ -700,7 +702,8 @@ lemma φ_bound (hRH : RiemannHypothesis) {ν : ℝ → ℝ} (diffν : ContDiff �
           (u ^ η * u ^ (-(1 + l))) := by ring
     _ = _ := by rw [hupow]
 
-/-- Under RH: |∑ μ(n) Smooth1(n/X)| ≤ K ε^{−2η} X^{1/2+2δ} for X ≥ 1 and 0 < ε < 1. -/
+/-- Under RH, for 0 < δ ≤ 1/4, 0 < η ≤ 1/2 and a smoothing ν (C¹, nonnegative, supported in [1/2, 2], mass one):
+|∑ μ(n) Smooth1(n/X)| ≤ K ε^{−2η} X^{1/2+2δ} for X ≥ 1 and 0 < ε < 1. -/
 theorem smoothed_bound (hRH : RiemannHypothesis) {ν : ℝ → ℝ} (diffν : ContDiff ℝ 1 ν)
     (νpos : ∀ x > 0, 0 ≤ ν x) (suppν : ν.support ⊆ Icc (1 / 2) 2)
     (mass_one : ∫ x in Ioi (0 : ℝ), ν x / x = 1) {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 4)

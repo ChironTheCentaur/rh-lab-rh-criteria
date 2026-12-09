@@ -1,4 +1,11 @@
 /-
+Part of zeta-23-lean (https://github.com/anthropics/zeta-23-lean) at commit
+e1a4e6508154ea59f030480661590a9fe3018011, file Zeta23/WeilEF/GoodHeights.lean. Copyright (c) 2026 Anthropic, PBC.
+Released under the Apache License, Version 2.0 (LICENSE.zeta23, NOTICE.zeta23); not relicensed.
+Ported to Lean v4.35.0 / Mathlib 56a005855ea1 in ChironTheCentaur/rh-lab (problems/zeta23_v435/zeta23/Zeta23/WeilEF/GoodHeights.lean at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0);
+changes for the port, if any, are inside proofs or import lines. Any original header follows.
+-/
+/-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
@@ -12,14 +19,9 @@ multiplicity-sum conjunct) and the proved local zero count Zeta23.RvM.zetaZeroCo
 (via Zeta23.Tail.LocalCount).  Statement shape (consumed by Contour.lean horizontal_vanish):
 j ≥ 7, σ ∈ [1/2, 2], bound in log((j:ℝ)+3).
 -/
-module
-
-public import Zeta23.WeilEF.Landau
-public import Zeta23.RvM.LocalCount
-public import Zeta23.Tail
-
-
-@[expose] public section
+import Zeta23.WeilEF.Landau
+import Zeta23.RvM.LocalCount
+import Zeta23.Tail
 
 noncomputable section
 

@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/HadamardProduct.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+/-
 Hadamard's product for ξ (Davenport, Multiplicative Number Theory, ch. 12, (5)):
 
   ξ(s) = ξ(0) · e^{Bs} · ∏_ρ (1 − s/ρ) e^{s/ρ},   ξ(0) = 1/2,  B = −(1 + γ/2 − ½ log 4π),
@@ -12,13 +18,8 @@ partial fractions (`hasSum_logDeriv_ξ`) is ξ′/ξ(s) + (1 + γ/2 − ½ log 4
 Q(s) = 2ξ(s)e^{(1 + γ/2 − ½ log 4π)s}. So P/Q is constant on the connected set {ξ ≠ 0}, equal to 1 at
 s = 0, and P = Q on that dense set, hence everywhere.
 -/
-module
-
-public import LeanClassics.Hadamard
-public import LeanClassics.NormSqCriterion
-
-
-@[expose] public section
+import LeanClassics.Hadamard
+import LeanClassics.NormSqCriterion
 
 open Complex Filter Topology
 

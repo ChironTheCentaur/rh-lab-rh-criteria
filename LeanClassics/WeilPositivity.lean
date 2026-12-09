@@ -1,9 +1,11 @@
-module
-
-public import Zeta23.WeilEF.Main
-public import LeanClassics.TrivialZeros
-
-
+/-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/WeilPositivity.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+import Zeta23.WeilEF.Main
+import LeanClassics.TrivialZeros
 
 /-!
 # Weil's positivity criterion: definitions and RH ⇒ positivity
@@ -20,8 +22,6 @@ Weil (1952): RH holds iff the Weil distribution is nonnegative on every function
 This file proves `weilDistribution (f ⋆ f̃) = Σ_ρ m_ρ h_f(γ_ρ) conj(h_f(conj γ_ρ))` (Weil's form `W(f,f)`) and the
 direction RH ⇒ positivity. The converse is in `LeanClassics.WeilConverse`.
 -/
-
-@[expose] public section
 
 noncomputable section
 
@@ -56,13 +56,13 @@ lemma weilSquare_hasCompactSupport {f : ℝ → ℂ} (hfc : HasCompactSupport f)
 abbrev Z : ZeroConfig := zetaZeroConfig
 
 /-- `W(f,g) = Σ_ρ m_ρ h_f(γ_ρ) conj(h_g(conj γ_ρ))` is the zero side of the explicit formula for `f ⋆ g̃`:
-termwise, `m_ρ h_{f⋆g̃}(γ_ρ)`. -/
+termwise, `m_ρ h_{f⋆g̃}(γ_ρ)`, for continuous, compactly supported `f`, `g`. -/
 lemma Wsummand_eq {f g : ℝ → ℂ} (hf : Continuous f) (hg : Continuous g)
     (hfc : HasCompactSupport f) (hgc : HasCompactSupport g) (ρ : ℂ) :
     Z.Wsummand f g ρ = (Z.mult ρ : ℂ) * paperFT (weilTest f g) (gammaOf ρ) := by
   rw [ZeroConfig.Wsummand, paperFT_weilTest hf hg hfc hgc, mul_assoc]
 
-/-- Summability of Weil's form (from zeta23's zero-sum summability, applied to `f ⋆ g̃`). -/
+/-- Summability of Weil's form for `f, g ∈ C²_c(ℝ)` (from zeta23's zero-sum summability, applied to `f ⋆ g̃`). -/
 lemma summable_Wsummand {f g : ℝ → ℂ} (hf : ContDiff ℝ 2 f) (hg : ContDiff ℝ 2 g)
     (hfc : HasCompactSupport f) (hgc : HasCompactSupport g) :
     Summable (fun ρ : Z.carrier => Z.Wsummand f g ρ) := by
@@ -71,7 +71,7 @@ lemma summable_Wsummand {f g : ℝ → ℂ} (hf : ContDiff ℝ 2 f) (hg : ContDi
   refine h.congr fun ρ => ?_
   rw [Wsummand_eq hf.continuous hg.continuous hfc hgc]
 
-/-- **Explicit formula for `f ⋆ g̃`**: `W(f ⋆ g̃) = Σ_ρ m_ρ h_f(γ_ρ) conj(h_g(conj γ_ρ))`. -/
+/-- **Explicit formula for `f ⋆ g̃`** (`f, g ∈ C²_c(ℝ)`): `W(f ⋆ g̃) = Σ_ρ m_ρ h_f(γ_ρ) conj(h_g(conj γ_ρ))`. -/
 theorem weilDistribution_weilTest {f g : ℝ → ℂ} (hf : ContDiff ℝ 2 f) (hg : ContDiff ℝ 2 g)
     (hfc : HasCompactSupport f) (hgc : HasCompactSupport g) :
     weilDistribution (weilTest f g) = Z.W f g := by
@@ -80,7 +80,7 @@ theorem weilDistribution_weilTest {f g : ℝ → ℂ} (hf : ContDiff ℝ 2 f) (h
   rw [weilDistribution, ← h, ZeroConfig.W]
   exact tsum_congr fun ρ => (Wsummand_eq hf.continuous hg.continuous hfc hgc ρ).symm
 
-/-- **Explicit formula for `f ⋆ f̃`**: `W(f ⋆ f̃) = Σ_ρ m_ρ h_f(γ_ρ) conj(h_f(conj γ_ρ))`. -/
+/-- **Explicit formula for `f ⋆ f̃`** (`f ∈ C²_c(ℝ)`): `W(f ⋆ f̃) = Σ_ρ m_ρ h_f(γ_ρ) conj(h_f(conj γ_ρ))`. -/
 theorem weilDistribution_weilSquare {f : ℝ → ℂ} (hf : ContDiff ℝ 2 f) (hfc : HasCompactSupport f) :
     weilDistribution (weilSquare f) = Z.W f f :=
   weilDistribution_weilTest hf hf hfc hfc

@@ -1,4 +1,11 @@
 /-
+Part of zeta-23-lean (https://github.com/anthropics/zeta-23-lean) at commit
+e1a4e6508154ea59f030480661590a9fe3018011, file Zeta23/PrimeSideA/CrossMuP.lean. Copyright (c) 2026 Anthropic, PBC.
+Released under the Apache License, Version 2.0 (LICENSE.zeta23, NOTICE.zeta23); not relicensed.
+Ported to Lean v4.35.0 / Mathlib 56a005855ea1 in ChironTheCentaur/rh-lab (problems/zeta23_v435/zeta23/Zeta23/PrimeSideA/CrossMuP.lean at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0);
+changes for the port, if any, are inside proofs or import lines. Any original header follows.
+-/
+/-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
@@ -8,12 +15,8 @@ Part of the Zeta23 formalization of
   "More than two thirds of the zeros of the Riemann zeta function lie on the critical line".
 Imported by PrimeSideA.lean.
 -/
-module
-
-public import Zeta23.PrimeSideA.Basic
-public import Zeta23.PrimeSideA.CrossMuPCore
-
-
+import Zeta23.PrimeSideA.Basic
+import Zeta23.PrimeSideA.CrossMuPCore
 
 /-!
 # [prop:cross] (i):  `𝓜[μ, P_X] ≪ l √X`   (the paper §5.4)
@@ -33,8 +36,6 @@ lands on `Φ²`, `Φ ∈ C¹`); Fubini swap; IBP in `τ` on `μ(τ)·(Φ²)′(�
 finishes.  Inputs: `LocalHyps` (Φ ∈ C¹, Φ even, ∫Φ² = 2πbL, b ≤ a ≤ 1, l ≥ 1), H-Γ (`smooth`,
 `deriv_bound`, via `mu_abs_le_l`), H-cheb (`cheb1c`).
 -/
-
-@[expose] public section
 
 noncomputable section
 

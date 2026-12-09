@@ -1,9 +1,11 @@
-module
-
-public import LeanClassics.WeilPositivity
-public import LeanClassics.WeilLaplace
-
-
+/-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/WeilConverse.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+import LeanClassics.WeilPositivity
+import LeanClassics.WeilLaplace
 
 /-!
 # Weil's positivity criterion: positivity ⇒ RH, and the iff
@@ -15,8 +17,6 @@ translation invariant) bounds `Φ(t) := W(τ_t φ, φ) = Σ_ρ m_ρ h_φ(γ_ρ) 
 `exp_sum_coeff_eq_zero` (Laplace transform) then kills the coefficient of every `ρ` with `Re ρ > 1/2`, and `φ` is
 scaled so that the coefficient of a given zero is nonzero.
 -/
-
-@[expose] public section
 
 noncomputable section
 

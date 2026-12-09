@@ -1,8 +1,13 @@
-module
-
-public import Mathlib
-
-
+/-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/FCRHDefs.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+The formal-conjectures statements and definitions in this file are copied verbatim from
+google-deepmind/formal-conjectures, FormalConjectures/Paper/RiemannHypothesisEquivalents.lean at commit 9097e2f9
+(Copyright The Formal Conjectures Authors, Apache License, Version 2.0); the pinned file is in controls/fc_pin/.
+-/
+import Mathlib
 
 /-!
 # formal-conjectures' RH criteria (Li, Beurling-Nyman, Weil): definitions, copied verbatim
@@ -16,8 +21,6 @@ against the pinned file.
 
 `RiemannHypothesis` below is Mathlib's, the same constant FC uses.
 -/
-
-@[expose] public section
 
 namespace LeanClassics.FCRH
 

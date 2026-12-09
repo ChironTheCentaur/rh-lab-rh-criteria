@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/NymanSmooth.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+/-
 Under the Riemann hypothesis, smoothed Möbius sums approximate 1/ζ uniformly on vertical lines:
 for 0 < ε ≤ 1/4 there is C with
 
@@ -20,12 +26,7 @@ Proof (the contour argument of `MertensRH`, with the line crossing the pole of t
   (`MertensRH.G_bound`) and |𝓜ν(κz)| ≤ C/(κ|z|) (integration by parts, PNT+'s
   `MellinOfPsi_aux`); on Re z = −ε/2 this integrates to C N^{−ε/2}(1 + |t|)^{1/8}.
 -/
-module
-
-public import LeanClassics.MertensRH
-
-
-@[expose] public section
+import LeanClassics.MertensRH
 
 open Complex Real Set Filter Topology MeasureTheory
 open scoped ArithmeticFunction.Moebius
@@ -149,7 +150,7 @@ lemma support_ofReal_subset (suppν : ν.support ⊆ Icc (1 / 2) 2) :
     (fun x : ℝ => (ν x : ℂ)).support ⊆ Icc (1 / 2) 2 := by
   intro x hx; apply suppν; intro h; apply hx; simp [h]
 
-/-- The Mellin transform of ν is entire. -/
+/-- The Mellin transform of a continuous `ν` supported in `[1/2, 2]` is entire. -/
 lemma mellin_nu_differentiableAt (hν : Continuous ν) (suppν : ν.support ⊆ Icc (1 / 2) 2)
     (u : ℂ) : DifferentiableAt ℂ (𝓜 (fun x ↦ (ν x : ℂ))) u := by
   have hsupp := support_ofReal_subset suppν
@@ -161,8 +162,8 @@ lemma mellin_nu_differentiableAt (hν : Continuous ν) (suppν : ν.support ⊆ 
       (Asymptotics.isBigO_zero _ _))
     (by linarith)
 
-/-- A bounded function supported in `[1/2, 2]`, times `x^r` with `|r| ≤ 2`, integrates over
-`(0, ∞)` to at most `6M`. -/
+/-- For `M ≥ 0`: a function bounded by `4M` and supported in `[1/2, 2]` (e.g. a function bounded by `M` times `x^r`
+with `|r| ≤ 2`, since `x^r ≤ 4` there) integrates over `(0, ∞)` to norm at most `6M`. -/
 lemma norm_integral_le_six {h : ℝ → ℂ} {M : ℝ} (hM : 0 ≤ M)
     (hb : ∀ x ∈ Ioi (0 : ℝ), ‖h x‖ ≤ (Icc (1 / 2 : ℝ) 2).indicator (fun _ => 4 * M) x) :
     ‖∫ x in Ioi (0 : ℝ), h x‖ ≤ 6 * M := by
@@ -228,7 +229,8 @@ lemma mellin_nu_bounds (diffν : ContDiff ℝ 1 ν) (suppν : ν.support ⊆ Icc
 lemma line_ne_zero {σ : ℝ} (hσ : 0 < σ) (t : ℝ) : (σ : ℂ) + t * I ≠ 0 := by
   intro h; have := congrArg Complex.re h; simp at this; linarith
 
-/-- For `1 < σ ≤ 2` and coefficients with `a 0 = 0`, `‖a n‖ ≤ 1`:
+/-- For `N > 0`, `1 < σ ≤ 2`, `0 < κ < 1`, a `C¹` bump `ν ≥ 0` supported in `[1/2, 2]` with
+`∫ ν(x)/x dx = 1`, and coefficients with `a 0 = 0`, `‖a n‖ ≤ 1`:
 `∫ (∑ a n n^{−s}) M̃(s) N^s dt = 2π ∑ a n Smooth1(n/N)` on the line `s = σ + it`. -/
 theorem perron_bounded {ν : ℝ → ℝ} (diffν : ContDiff ℝ 1 ν) (νpos : ∀ x > 0, 0 ≤ ν x)
     (suppν : ν.support ⊆ Icc (1 / 2) 2) (mass_one : ∫ x in Ioi (0 : ℝ), ν x / x = 1)
@@ -456,8 +458,10 @@ lemma decay_aux {B T : ℝ} (hB : 0 ≤ B) (hT : 1 ≤ |T|) {z : ℂ} (hz : |T| 
 
 /-! ### 6. The approximation theorem -/
 
-/-- **Under RH, smoothed Möbius sums approximate `1/ζ` on `Re w = 1/2 + ε`**:
-`|∑ μ(n) n^{−w} S(n/N) − 1/ζ(w)| ≤ C N^{−ε/2} (1 + |τ|)^{1/8}` for `w = 1/2 + ε + iτ`, `N ≥ 1`. -/
+/-- **Under RH, smoothed Möbius sums approximate `1/ζ` on `Re w = 1/2 + ε`** (`0 < ε ≤ 1/4`;
+`S = Smooth1 ν κ` with `ν ≥ 0` a `C¹` bump supported in `[1/2, 2]` of mass one and `0 < κ < 1`):
+there is `C` with `|∑ μ(n) n^{−w} S(n/N) − 1/ζ(w)| ≤ C N^{−ε/2} (1 + |τ|)^{1/8}` for
+`w = 1/2 + ε + iτ`, all `N ≥ 1` and all real `τ`. -/
 theorem smoothed_inv_zeta (hRH : RiemannHypothesis) (diffν : ContDiff ℝ 1 ν)
     (νpos : ∀ x > 0, 0 ≤ ν x) (suppν : ν.support ⊆ Icc (1 / 2) 2)
     (mass_one : ∫ x in Ioi (0 : ℝ), ν x / x = 1) {κ : ℝ} (hκ : 0 < κ) (hκ1 : κ < 1)

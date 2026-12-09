@@ -1,4 +1,11 @@
 /-
+Part of zeta-23-lean (https://github.com/anthropics/zeta-23-lean) at commit
+e1a4e6508154ea59f030480661590a9fe3018011, file Zeta23/WeilEF/ZeroSumLimit.lean. Copyright (c) 2026 Anthropic, PBC.
+Released under the Apache License, Version 2.0 (LICENSE.zeta23, NOTICE.zeta23); not relicensed.
+Ported to Lean v4.35.0 / Mathlib 56a005855ea1 in ChironTheCentaur/rh-lab (problems/zeta23_v435/zeta23/Zeta23/WeilEF/ZeroSumLimit.lean at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0);
+changes for the port, if any, are inside proofs or import lines. Any original header follows.
+-/
+/-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
@@ -11,13 +18,8 @@ The zero-side limit: along heights R_j ∈ [j+7, j+8] the finite sums Σ_{|γ_ρ
 convergent tsum over all nontrivial zeros (EF_zero_sum_summable,
 Zeta23/WeilEF/ZeroSummability.lean), since the windows {|Im ρ| < R_j} increase and exhaust the carrier.
 -/
-module
-
-public import Zeta23.WeilEF.Contour
-public import Zeta23.WeilEF.ZeroSummability
-
-
-@[expose] public section
+import Zeta23.WeilEF.Contour
+import Zeta23.WeilEF.ZeroSummability
 
 noncomputable section
 

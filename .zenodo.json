@@ -1,0 +1,32 @@
+{
+ "title": "Criteria for the Riemann hypothesis in Lean 4: formal-conjectures' Li, Beurling–Nyman and Weil statements, and a library of equivalences",
+ "upload_type": "software",
+ "version": "0.2.0",
+ "publication_date": "2026-12-09",
+ "license": "Apache-2.0",
+ "creators": [
+  {
+   "name": "Niedzielski, Skyler"
+  }
+ ],
+ "description": "Standalone Lean 4 / Mathlib library of equivalences for the Riemann hypothesis (standard axioms only, no hypotheses, 335 modules, 471 audited declarations, 16 planted negative controls): verbatim proofs of formal-conjectures' Li, Beurling-Nyman and Weil positivity criteria plus 21 equivalence criteria (Nyman, Baez-Duarte, Volchkov, Weil/Bombieri, Franel/Landau, Riesz, Li, Sekatskii, Salem, Bagchi, Zagier horocycle, Amoroso, Lagarias/Sondow-Dumitrescu |xi| monotonicity, differenced xi / Hermite-Biehler) and the 30-condition master TFAE equivalence. The Riemann hypothesis is not proved here. Written with AI assistance (Claude, by Anthropic).",
+ "keywords": [
+  "Lean 4",
+  "Mathlib",
+  "Riemann hypothesis",
+  "analytic number theory",
+  "formal verification"
+ ],
+ "related_identifiers": [
+  {
+   "relation": "isSupplementTo",
+   "identifier": "https://github.com/ChironTheCentaur/rh-lab-rh-criteria",
+   "scheme": "url"
+  },
+  {
+   "relation": "isPartOf",
+   "identifier": "10.5281/zenodo.24615520",
+   "scheme": "doi"
+  }
+ ]
+}

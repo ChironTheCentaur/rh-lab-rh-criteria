@@ -1,4 +1,11 @@
 /-
+Part of zeta-23-lean (https://github.com/anthropics/zeta-23-lean) at commit
+e1a4e6508154ea59f030480661590a9fe3018011, file Zeta23/FromPNTPlus/StrongPNTPrefix.lean. Copyright (c) 2026 Anthropic, PBC.
+Released under the Apache License, Version 2.0 (LICENSE.zeta23, NOTICE.zeta23); not relicensed.
+Ported to Lean v4.35.0 / Mathlib 56a005855ea1 in ChironTheCentaur/rh-lab (problems/zeta23_v435/zeta23/Zeta23/FromPNTPlus/StrongPNTPrefix.lean at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0);
+changes for the port, if any, are inside proofs or import lines. Any original header follows.
+-/
+/-
 Ported from https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
 at commit 6a380f0c4658c04a420a9eb00b1ed62a1e3fde01 (tag v4.32.2), file
 PrimeNumberTheoremAnd/StrongPNT.lean (sorry-free prefix, truncated before JBlaschke/ZeroInequality).
@@ -16,23 +23,17 @@ v4.29.0 port (commit 10e1218932db7e2432aa5881d750acb819e91f19) when the project
 moved to Lean v4.32.2 / Mathlib 905b95818eb32af7874a58b427f50c1711a5e96c.
 Modified 2026 by Anthropic PBC.
 -/
-module
-
-public import Mathlib.Analysis.Complex.RemovableSingularity
-public import Zeta23.Prelude.InstancePriorities
-public import Mathlib.Algebra.Lie.OfAssociative
-public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-public import Mathlib.Analysis.CStarAlgebra.Classes
-public import Mathlib.Analysis.Complex.HasPrimitives
-public import Mathlib.Data.Rat.Cast.OfScientific
-public import Mathlib.Algebra.Order.Star.Real
-public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.Analysis.Complex.BorelCaratheodory
-public import Mathlib.Analysis.Analytic.Order
-public import Mathlib.Analysis.Normed.Module.Connected
-
-
-@[expose] public section
+import Zeta23.Prelude.InstancePriorities
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.Complex.HasPrimitives
+import Mathlib.Data.Rat.Cast.OfScientific
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Analysis.Complex.BorelCaratheodory
+import Mathlib.Analysis.Analytic.Order
+import Mathlib.Analysis.Normed.Module.Connected
 
 open Nat Filter Set Function Complex Real ComplexConjugate MeasureTheory
 

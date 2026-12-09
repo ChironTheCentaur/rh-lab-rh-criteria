@@ -1,10 +1,12 @@
-module
-
-public import LeanClassics.FCWeilArch
-public import LeanClassics.WeilConverse
-public import LeanClassics.FCRHDefs
-
-
+/-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/FCWeilBridge.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+import LeanClassics.FCWeilArch
+import LeanClassics.WeilConverse
+import LeanClassics.FCRHDefs
 
 /-!
 # Bridge from zeta23's Weil distribution to formal-conjectures' Weil factors
@@ -23,8 +25,6 @@ with complex values (`LeanClassics.FCWeilArch`). For a real-valued `G`:
 
 `weilArchimedean`, `weilNonArchimedean`, `IsTestFunction` are the verbatim copies in `LeanClassics.FCRHDefs`.
 -/
-
-@[expose] public section
 
 noncomputable section
 

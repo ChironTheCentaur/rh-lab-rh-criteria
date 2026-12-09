@@ -1,10 +1,14 @@
-module
-
-public import LeanClassics.FCRHDefs
-public import LeanClassics.NymanConverse
-
-
--- FC-VERBATIM-BEGIN opens_nyman
+/-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/FCNyman.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+The formal-conjectures statements and definitions in this file are copied verbatim from
+google-deepmind/formal-conjectures, FormalConjectures/Paper/RiemannHypothesisEquivalents.lean at commit 9097e2f9
+(Copyright The Formal Conjectures Authors, Apache License, Version 2.0); the pinned file is in controls/fc_pin/.
+-/
+import LeanClassics.FCRHDefs
+import LeanClassics.NymanConverse
 
 /-!
 # formal-conjectures' `beurling_nyman_criterion`, proved
@@ -22,8 +26,7 @@ Route, from `Nyman.Converse.riemannHypothesis_iff_nyman` (approximation of the c
   every `1_{(0,θ₀]}`, so `∫_{(0,θ₀]} g = 0` for all `θ₀ ∈ (0, 1]`, so `g = 0`. Hence `Mᗮ = ⊥` and `M` is dense.
 -/
 
-@[expose] public section
-
+-- FC-VERBATIM-BEGIN opens_nyman
 open Real MeasureTheory
 open scoped ArithmeticFunction.sigma CompactlySupported Convolution ContDiff
 -- FC-VERBATIM-END

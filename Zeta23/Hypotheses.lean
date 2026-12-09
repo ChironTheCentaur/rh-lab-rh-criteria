@@ -1,4 +1,11 @@
 /-
+Part of zeta-23-lean (https://github.com/anthropics/zeta-23-lean) at commit
+e1a4e6508154ea59f030480661590a9fe3018011, file Zeta23/Hypotheses.lean. Copyright (c) 2026 Anthropic, PBC.
+Released under the Apache License, Version 2.0 (LICENSE.zeta23, NOTICE.zeta23); not relicensed.
+Ported to Lean v4.35.0 / Mathlib 56a005855ea1 in ChironTheCentaur/rh-lab (problems/zeta23_v435/zeta23/Zeta23/Hypotheses.lean at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0);
+changes for the port, if any, are inside proofs or import lines. Any original header follows.
+-/
+/-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
@@ -19,14 +26,9 @@ PaperInputs, which every headline theorem takes as an explicit argument, so #pri
 Every field below: docstring = paper label + verbatim paper statement + literature source + any
 deviation in shape (∃-constant form unless the constant is load-bearing).
 -/
-module
-
-public import Zeta23.Defs
-public import Mathlib.Analysis.Calculus.ContDiff.Defs
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-
-
-@[expose] public section
+import Zeta23.Defs
+import Mathlib.Analysis.Calculus.ContDiff.Defs
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 open scoped BigOperators ArithmeticFunction ComplexConjugate ContDiff
 open Complex MeasureTheory Set

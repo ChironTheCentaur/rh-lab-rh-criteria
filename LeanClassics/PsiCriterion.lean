@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/PsiCriterion.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+/-
 The prime-counting criterion for RH (sufficient direction): if Chebyshev's function satisfies
 ψ(x) = x + O(x^{1/2+ε}) for every ε > 0, then the Riemann hypothesis holds (Mathlib's
 `RiemannHypothesis`, Mathlib's `Chebyshev.psi`).
@@ -11,12 +17,7 @@ Re s > 1, so Φ ≡ 0 on Re s > 1/2. At a zero ρ ≠ 1 there, (s−1)h' = h·(1
 left side has order ord_ρ h − 1 and the right side order ≥ ord_ρ h, which is finite. Contradiction.
 Zeros with Re s < 1/2 reflect through Λ(s) = Λ(1 − s).
 -/
-module
-
-public import Mathlib
-
-
-@[expose] public section
+import Mathlib
 
 open Filter Asymptotics Complex ArithmeticFunction
 open scoped ArithmeticFunction.vonMangoldt LSeries.notation

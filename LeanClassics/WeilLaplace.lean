@@ -1,8 +1,10 @@
-module
-
-public import Mathlib
-
-
+/-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/WeilLaplace.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+import Mathlib
 
 /-!
 # A uniqueness theorem for bounded exponential sums (Laplace transform)
@@ -18,8 +20,6 @@ countable pole set is preconnected, so `L = G` there; near a pole `p_{i₀}` wit
 
 This is the analytic engine of the converse of Weil's criterion (`LeanClassics.WeilConverse`).
 -/
-
-@[expose] public section
 
 noncomputable section
 

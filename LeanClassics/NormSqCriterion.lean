@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 ChironTheCentaur (GitHub). Released under the Apache License, Version 2.0,
+as described in the file LICENSE.
+Authors: ChironTheCentaur
+Source: problems/lean_classics/LeanClassics/NormSqCriterion.lean in ChironTheCentaur/rh-lab (a private research repository) at commit a6c7b7f6bf6bde9c93dea15b08431e3b0ab512a0.
+-/
+/-
 A criterion in terms of ∑ 1/|ρ|². Over the nontrivial zeros ρ = β + iγ of ζ (0 < β < 1, both signs of γ),
 counted with multiplicity m_ρ,
 
@@ -12,13 +18,8 @@ Proof: m/|ρ|² = m β/|ρ|² + m(1−β)/|ρ|². The first sums to Davenport's 
 the difference of the two parts sums to half of ∑ m(1−2β)(1/|ρ|² − 1/|1−ρ|²) = ∑ m(1−2β)²/(|ρ|²|1−ρ|²),
 using |1−ρ|² − |ρ|² = 1 − 2β.
 -/
-module
-
-public import LeanClassics.ZeroSumConstant
-public import LeanClassics.PsiCriterion
-
-
-@[expose] public section
+import LeanClassics.ZeroSumConstant
+import LeanClassics.PsiCriterion
 
 open Complex
 
