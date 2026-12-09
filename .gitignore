@@ -1,3 +1,5 @@
 .lake/
 CHECK_RESULT.json
 *.out
+__pycache__/
+*.pyc
