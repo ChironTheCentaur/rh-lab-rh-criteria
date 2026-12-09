@@ -1,16 +1,19 @@
 RHCriteria (standalone package)
 Copyright 2026 Sky (GitHub: ChironTheCentaur)
 
-The original work in this package (LeanClassics/, RHCriteria.lean, check.py, AxiomAudit.lean,
-PlantedSorry.lean, controls/ except as stated below) is licensed under the Apache License, Version 2.0 (see LICENSE).
+The original work shipped in this revision (LeanClassics/, RHCriteria.lean, Palomar/, check.py, AxiomAudit.lean,
+AUDIT.txt, MANIFEST.sha256, except as stated below) is licensed under the Apache License, Version 2.0 (see LICENSE).
+(Historical pre-Palomar negative-control files `PlantedSorry.lean` and `controls/` existed only at commit `bfe38b294f`
+and are not included in this revision.)
 
 The statements of `li_criterion`, `beurling_nyman_criterion` and `weil_positivity_criterion`, and the definitions
-they use (LeanClassics/FCRHDefs.lean, LeanClassics/FCNyman.lean, LeanClassics/FCWeil.lean, LeanClassics/FCLi.lean), are copied verbatim from
-google-deepmind/formal-conjectures (FormalConjectures/Paper/RiemannHypothesisEquivalents.lean, commit 9097e2f9, also
-copied whole as controls/fc_pin/RiemannHypothesisEquivalents@9097e2f9.lean), Copyright The Formal Conjectures
-Authors, licensed under the Apache License, Version 2.0.
+they use (LeanClassics/FCRHDefs.lean, LeanClassics/FCNyman.lean, LeanClassics/FCWeil.lean, LeanClassics/FCLi.lean,
+Palomar/Challenge.lean), are copied verbatim from google-deepmind/formal-conjectures
+(FormalConjectures/Paper/RiemannHypothesisEquivalents.lean, commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53),
+Copyright The Formal Conjectures Authors, licensed under the Apache License, Version 2.0.
 
 Zeta23/ is a subset of zeta-23-lean, Copyright 2026 Anthropic, PBC, licensed under the
 Apache License, Version 2.0 (LICENSE.zeta23, NOTICE.zeta23), as ported to Lean v4.35.0 / Mathlib 56a005855ea1. It is not relicensed.
 
-Mathlib and the Lean toolchain packages are fetched at build time and are not included.
+Mathlib (and its transitive Lake dependencies recorded in lake-manifest.json) and the Lean toolchain packages are
+fetched at build time and are not included.

@@ -1,15 +1,18 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: 'Analytic Equivalences to the Riemann Hypothesis: Li''s, Beurling–Nyman''s, and Weil''s Positivity
+  name: 'Analytic Equivalences to the Riemann Hypothesis: Distinct-Zero Li, L² Beurling–Nyman, and Weil Positivity
     Criteria'
   description: 'Complete unconditional Lean 4 / Mathlib formalization of three classical analytic equivalences
-    to the Riemann Hypothesis matching google-deepmind/formal-conjectures verbatim (FormalConjectures/Paper/RiemannHypothesisEquivalents.lean):
-    (1) Li''s criterion (1997): RH ↔ ∀ n > 0, λ_n > 0; (2) the Beurling–Nyman criterion (1950/1955): RH
-    ↔ density in L²(0, 1) of finite linear combinations ∑ c_ν {θ_ν / x} with 0 < θ_ν ≤ 1 and ∑ c_ν θ_ν
-    = 0; and (3) Weil''s positivity criterion (1952): RH ↔ non-positivity of the Archimedean plus prime
-    Weil functional on additive convolutions g ⋆ g* of smooth compactly supported test functions vanishing
-    at ±1/2 in Laplace transform.'
+    to the Riemann Hypothesis matching google-deepmind/formal-conjectures verbatim (FormalConjectures/Paper/RiemannHypothesisEquivalents.lean,
+    commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53): (1) an adapted distinct-zero version of Li''s criterion
+    (1997): RH ↔ ∀ n > 0, λ_n > 0, where the formalized Lean sum counts each distinct nontrivial zero in
+    the upper half of the critical strip once (with a factor of 2 for its conjugate) rather than counting
+    zeros with multiplicity as in Li''s 1997 paper; (2) the L² (p = 2) specialization of the Beurling–Nyman
+    criterion (1950/1955): RH ↔ density in L²(0, 1) of finite linear combinations ∑ c_ν {θ_ν / x} with 0
+    < θ_ν ≤ 1 and ∑ c_ν θ_ν = 0; and (3) Weil''s positivity criterion (1952): RH ↔ non-positivity of the
+    Archimedean plus prime Weil functional on additive convolutions g ⋆ g* of smooth compactly supported
+    test functions vanishing at ±1/2 in Laplace transform.'
   authors:
   - Skyler Niedzielski
   license: Apache-2.0
@@ -29,9 +32,12 @@ sources:
   - Xian-Jin Li
   type: paper
   location: J. Number Theory 65(2) (1997), 325-333
-  relationship: formalizes
+  relationship: adapts
   author_endorsement: not-contacted
-  note: Proves RH ↔ λ_n > 0 for all n ≥ 1.
+  note: Adapts Li's 1997 positivity criterion to the formal-conjectures statement `li_criterion`. Li's 1997
+    coefficients λ_n sum over nontrivial zeros counted with multiplicity, whereas the formalized Lean sum
+    counts each distinct nontrivial zero in the upper half of the critical strip once (with a factor of
+    2 for its conjugate), without multiplicity.
 - title: A closure problem related to the Riemann zeta-function
   authors:
   - Arne Beurling
@@ -39,7 +45,9 @@ sources:
   location: Proc. Nat. Acad. Sci. U.S.A. 41 (1955), 312-314
   relationship: formalizes
   author_endorsement: n/a
-  note: Establishes the L^p (in particular L^2) Nyman–Beurling closure equivalence to RH.
+  note: For 1 < p < ∞, Beurling (1955) proved that the closure condition in Lᵖ(0, 1) is equivalent to ζ(s)
+    having no zeros in the half-plane Re(s) > 1/p. The formalized theorem (`beurling_nyman_criterion`) is
+    the L² (p = 2) specialization, giving the equivalence to the Riemann Hypothesis (Re(s) > 1/2).
 - title: Sur les "formules explicites" de la théorie des nombres premiers
   authors:
   - André Weil
@@ -72,41 +80,48 @@ automation:
     - Claude Opus
     - Gemini
     framework: Antigravity agentic Lean 4 workflow
-    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, verbatim statement-matching
-      audits against google-deepmind/formal-conjectures, and local axiom audits.
+    tool_setup: >-
+      Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, local build and
+      `#print axioms` checks (`check.py` and `AxiomAudit.lean`), and historical statement-fidelity checks
+      against google-deepmind/formal-conjectures (run at standalone v0.1.0 commit bfe38b294f).
     cost:
       wall_time: not tracked
       spend_usd: subscription-based
       hardware: local machine
-    prompting_notes: Formalized Li's criterion from Hadamard/zero-sum convergence, Beurling–Nyman via
-      Mellin/Plancherel L² isometry and Hardy-space outer-function approximation, and Weil positivity
-      via Zeta23's explicit formula and compactly supported bump-function convolution.
+    prompting_notes: Formalized the distinct-zero Li criterion via a Bombieri–Lagarias general-weight argument
+      from Hadamard/zero-sum convergence, the L² Beurling–Nyman criterion via Mellin/Plancherel L² isometry
+      and Hardy-space outer-function approximation, and Weil positivity via Zeta23's explicit formula and
+      compactly supported bump-function convolution.
   spend_usd: subscription-based
   notes: Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and Lean
-    formalization, with automated statement-fidelity and axiom checks.
+    formalization, with local manifest/build/axiom checks (`check.py`) at this revision and historical statement-fidelity
+    and negative-control runs recorded at standalone v0.1.0 commit bfe38b294f.
 fidelity:
   divergences: None relative to FormalConjectures/Paper/RiemannHypothesisEquivalents.lean at commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53;
-    all definitions and all three equivalence statements match verbatim.
+    all definitions and all three equivalence statements match verbatim. Relative to Li (1997), the formalized
+    `li_criterion` uses distinct zeros (counted once in the upper half-plane with a factor of 2 for conjugates)
+    rather than counting zeros with multiplicity.
 review:
   status: self-assessed
   reviewers:
   - Skyler Niedzielski
-  notes: 'All three target theorems were checked verbatim against google-deepmind/formal-conjectures at
-    commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53, compiled cleanly under Lean 4.35.0, and audited with
-    #print axioms.'
+  notes: 'All three target theorem statements were checked verbatim against google-deepmind/formal-conjectures
+    at commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53 (with the historical negative-control and fidelity
+    suite executed at standalone v0.1.0 commit bfe38b294f). At this submitted revision, `check.py` verifies
+    `MANIFEST.sha256`, compiles the package under Lean 4.35.0, and runs `AxiomAudit.lean` (`#print axioms`).'
 alignment:
   namespace: RiemannHypothesis
   statements:
-  - source: Li (1997), positivity criterion equivalent to RH
+  - source: Adapted from Li (1997), positivity criterion using distinct zeros (rather than zeros with multiplicity) equivalent to RH
     lean: RiemannHypothesis.li_criterion
     module: Palomar.Solution
     status: proved
-    note: Delegates to LeanClassics.FCRH.RiemannHypothesis.li_criterion.
-  - source: Nyman (1950) / Beurling (1955), L² density criterion equivalent to RH
+    note: Delegates to LeanClassics.FCRH.RiemannHypothesis.li_criterion (distinct nontrivial zeros with Im ρ > 0 counted once, with factor 2 for conjugates).
+  - source: Nyman (1950) / Beurling (1955), L² (p = 2) specialization of the Lᵖ closure criterion equivalent to RH
     lean: RiemannHypothesis.beurling_nyman_criterion
     module: Palomar.Solution
     status: proved
-    note: Delegates to LeanClassics.FCRH.RiemannHypothesis.beurling_nyman_criterion.
+    note: Delegates to LeanClassics.FCRH.RiemannHypothesis.beurling_nyman_criterion (L²(0, 1) density equivalence to Re(s) > 1/2 zero-free region).
   - source: Weil (1952), positivity criterion equivalent to RH
     lean: RiemannHypothesis.weil_positivity_criterion
     module: Palomar.Solution
